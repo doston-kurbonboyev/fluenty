@@ -80,3 +80,4 @@ begin
 end $$;
 revoke execute on function public.consume_quota(text, int) from public, anon;
 grant execute on function public.consume_quota(text, int) to authenticated;
+-- End of initial schema.
