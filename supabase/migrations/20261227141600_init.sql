@@ -1,4 +1,4 @@
--- Run once in Supabase > SQL Editor.
+-- Applied by the Supabase GitHub integration, or paste into the SQL Editor. Run once.
 create table public.profiles (
   id uuid primary key references auth.users on delete cascade,
   display_name text not null default '' check (char_length(display_name) <= 60),

@@ -1,7 +1,7 @@
 # Fluently: Phase 1
 
 ## Set up (once)
-1. **Database.** In Supabase, open SQL Editor, paste all of `supabase/schema.sql` and press Run. Use a new, empty project.
+1. **Database.** With the Supabase GitHub integration ("Deploy to production" on, working directory `.`), files in `supabase/migrations` are applied when you push. Otherwise paste `supabase/migrations/20261227141600_init.sql` into the SQL Editor and press Run.
 2. **Keys.** Copy `.env.example` to `.env` and fill in:
    - Supabase project URL and publishable key (Project Settings > API keys)
    - Your Groq API key (console.groq.com/keys). Keep it secret.
