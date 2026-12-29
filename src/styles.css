@@ -83,6 +83,6 @@ progress::-moz-progress-bar { background:#0fb981; }
 .mascot-stage > .robot { grid-area:1/1; width:100%; transition:opacity .25s ease; }
 .fluenty-mascot-3d { grid-area:1/1; width:100%; height:280px; min-height:220px; pointer-events:none; }
 .fluenty-mascot-3d.compact { height:230px; min-height:180px; }
-.fluenty-mascot-3d[data-model-ready="true"] + .robot { opacity:0; }
+.mascot-stage:has(.fluenty-mascot-3d[data-model-ready="true"]) > .robot { opacity:0; }
 @media (max-width:700px) { .mascot-stage { min-height:220px; } .fluenty-mascot-3d { height:230px; } }
 @media (prefers-reduced-motion:reduce) { .fluenty-mascot-3d { scroll-behavior:auto; } }
