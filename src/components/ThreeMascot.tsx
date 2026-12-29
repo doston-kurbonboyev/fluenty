@@ -31,8 +31,7 @@ export const ThreeMascot = forwardRef<MascotHandle, Props>(function ThreeMascot(
     let disposed = false;
     let frame = 0;
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
-    camera.position.set(0, 0.15, 7.2);
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1.35 : 1.7));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -54,8 +53,19 @@ export const ThreeMascot = forwardRef<MascotHandle, Props>(function ThreeMascot(
     loader.load('/models/speaker_mascot.glb', (gltf) => {
       if (disposed) { gltf.scene.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); const m=o.material; (Array.isArray(m)?m:[m]).forEach(x=>x.dispose()); } }); return; }
       root = gltf.scene;
-      root.position.set(0, -0.25, 0);
-      root.scale.setScalar(compact ? 0.78 : 1.12);
+      // Fit the imported model to the viewport instead of assuming its authoring scale.
+      const bounds = new THREE.Box3().setFromObject(root);
+      const center = bounds.getCenter(new THREE.Vector3());
+      const size = bounds.getSize(new THREE.Vector3());
+      root.position.sub(center);
+      const fitHeight = compact ? 3.2 : 3.7;
+      root.scale.setScalar(fitHeight / Math.max(size.y, size.x * 0.82, 0.001));
+      root.position.multiplyScalar(root.scale.x);
+      const fitted = new THREE.Box3().setFromObject(root);
+      const fittedCenter = fitted.getCenter(new THREE.Vector3());
+      root.position.sub(fittedCenter);
+      camera.position.set(0, 0, compact ? 7.4 : 6.8);
+      camera.lookAt(0, 0, 0);
       root.traverse((object) => {
         const name = object.name.toLowerCase();
         if (name.startsWith('mouth')) mouth.push(object);
@@ -74,6 +84,7 @@ export const ThreeMascot = forwardRef<MascotHandle, Props>(function ThreeMascot(
       const height = Math.max(1, element.clientHeight);
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
+      camera.position.z = Math.max(compact ? 6.2 : 5.8, (compact ? 7.4 : 6.8) * Math.max(1, 1.2 / camera.aspect));
       camera.updateProjectionMatrix();
     };
     const observer = new ResizeObserver(resize);
@@ -85,7 +96,7 @@ export const ThreeMascot = forwardRef<MascotHandle, Props>(function ThreeMascot(
       if (disposed) return;
       const t = reduced ? 0 : now / 1000;
       if (root) {
-        root.position.y = -0.25 + Math.sin(t * 1.35) * 0.075;
+        root.position.y = Math.sin(t * 1.35) * 0.075;
         root.rotation.y = reduced ? 0 : Math.sin(t * 0.32) * 0.07;
       }
       const currentMood = moodRef.current;
