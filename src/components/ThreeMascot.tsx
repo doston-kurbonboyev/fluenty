@@ -88,8 +88,8 @@ export const ThreeMascot = forwardRef<MascotHandle, Props>(function ThreeMascot(
         root.position.y = -0.25 + Math.sin(t * 1.35) * 0.075;
         root.rotation.y = reduced ? 0 : Math.sin(t * 0.32) * 0.07;
       }
+      const currentMood = moodRef.current;
       mouth.forEach((part, index) => {
-        const currentMood = moodRef.current;
         const value = currentMood === 'speaking'
           ? 0.45 + levelRef.current * (0.45 + Math.abs(Math.sin(t * 13 + index)) * 1.1)
           : currentMood === 'listening' ? 0.65 + levelRef.current * 0.8 : 1;
