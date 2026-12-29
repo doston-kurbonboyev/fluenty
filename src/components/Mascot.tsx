@@ -36,10 +36,10 @@ export const Mascot = forwardRef<SVGSVGElement, { mood: Mood }>(({ mood }, ref) 
   }, [status]);
 
   return (
-    <div ref={box} className={`mascot ${status}`}>
+    <div ref={box} className={`mascot ${status} mood-${mood}`} data-mood={mood}>
       {status !== 'ready' && <Robot ref={ref} mood={mood} />}
       {status !== 'failed' && (
-        <iframe ref={frame} src="/mascot.html#embed" title="Fluently mascot" tabIndex={-1} scrolling="no" onLoad={() => post({ state })} />
+        <iframe ref={frame} className={`mascot-frame mood-${mood}`} src="/mascot.html#embed" title="Fluently mascot" tabIndex={-1} scrolling="no" onLoad={() => post({ state })} />
       )}
     </div>
   );
