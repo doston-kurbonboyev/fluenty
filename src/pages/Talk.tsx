@@ -85,7 +85,7 @@ export function Talk() {
     await reply();
   }
 
-  const setLevel = (n: number) => robot.current?.style.setProperty('--level', String(n));
+  const setLevel = (n: number) => { robot.current?.style.setProperty('--level', String(n)); robot.current?.closest('.mascot')?.querySelector('iframe')?.contentWindow?.postMessage({ level: Math.max(0, Math.min(1, n)) }, location.origin); };
 
   async function finishRecording() {
     const rec = recorder.current;
