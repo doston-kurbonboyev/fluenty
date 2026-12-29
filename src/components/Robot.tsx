@@ -25,13 +25,19 @@ export const Robot = forwardRef<SVGSVGElement, { mood: Mood }>(({ mood }, ref) =
           <ellipse cx={x} cy="142" rx="10" ry="23" fill="#0d2e2a" />
         </g>
       ))}
-      <g className="eyes" fill="none" stroke="#6bffc8" strokeWidth="9" strokeLinecap="round">
+      <g className={`eyes ${mood}`} fill="none" stroke="#6bffc8" strokeWidth="9" strokeLinecap="round">
         {mood === 'error'
           ? <><path d="M116 128l24 8" /><path d="M180 140l24-14" /></>
           : mood === 'listening' || mood === 'thinking'
-            ? <><ellipse cx="128" cy="130" rx="8" ry="11" fill="#6bffc8" /><ellipse cx="192" cy="130" rx="8" ry="11" fill="#6bffc8" /></>
+            ? <><ellipse cx="128" cy="130" rx="11" ry="15" fill="#6bffc8" /><ellipse cx="192" cy="130" rx="11" ry="15" fill="#6bffc8" /></>
             : <><path d="M113 136q15-22 30 0" /><path d="M177 136q15-22 30 0" /></>}
       </g>
+      {mood !== 'error' && mood !== 'speaking' && (
+        <g className={`eye-glints ${mood}`} fill="#06251f">
+          <ellipse cx={mood === 'thinking' ? 132 : mood === 'listening' ? 125 : 128} cy={mood === 'thinking' ? 129 : 132} rx="3.8" ry="5.5" />
+          <ellipse cx={mood === 'thinking' ? 196 : mood === 'listening' ? 189 : 192} cy={mood === 'thinking' ? 129 : 132} rx="3.8" ry="5.5" />
+        </g>
+      )}
       <g className="mouth" fill="#6bffc8">
         {BARS.map((h, i) => (
           <rect key={i} x={126 + i * 10.5} y={166 - h / 2} width="5" height={h} rx="2.5"
