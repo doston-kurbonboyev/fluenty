@@ -16,6 +16,8 @@ export const ThreeMascot = forwardRef<MascotHandle, Props>(function ThreeMascot(
 ) {
   const host = useRef<HTMLDivElement>(null);
   const levelRef = useRef(0);
+  const moodRef = useRef(mood);
+  moodRef.current = mood;
   const [modelReady, setModelReady] = useState(false);
   const [modelMissing, setModelMissing] = useState(false);
 
@@ -87,14 +89,15 @@ export const ThreeMascot = forwardRef<MascotHandle, Props>(function ThreeMascot(
         root.rotation.y = reduced ? 0 : Math.sin(t * 0.32) * 0.07;
       }
       mouth.forEach((part, index) => {
-        const value = mood === 'speaking'
+        const currentMood = moodRef.current;
+        const value = currentMood === 'speaking'
           ? 0.45 + levelRef.current * (0.45 + Math.abs(Math.sin(t * 13 + index)) * 1.1)
-          : mood === 'listening' ? 0.65 + levelRef.current * 0.8 : 1;
+          : currentMood === 'listening' ? 0.65 + levelRef.current * 0.8 : 1;
         part.scale.y = value;
       });
       glows.forEach((mesh) => {
         const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-        mats.forEach((mat) => { if ('emissiveIntensity' in mat) mat.emissiveIntensity = mood === 'listening' ? 1.2 + levelRef.current * 1.8 : mood === 'thinking' ? 1.7 : 1; });
+        mats.forEach((mat) => { if ('emissiveIntensity' in mat) mat.emissiveIntensity = currentMood === 'listening' ? 1.2 + levelRef.current * 1.8 : currentMood === 'thinking' ? 1.7 : 1; });
       });
       renderer.render(scene, camera);
       frame = requestAnimationFrame(tick);
@@ -115,7 +118,7 @@ export const ThreeMascot = forwardRef<MascotHandle, Props>(function ThreeMascot(
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [compact, mood]);
+  }, [compact]);
 
   return (
     <div
