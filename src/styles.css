@@ -86,3 +86,66 @@ progress::-moz-progress-bar { background:#0fb981; }
 .mascot-stage:has(.fluenty-mascot-3d[data-model-ready="true"]) > .robot { opacity:0; }
 @media (max-width:700px) { .mascot-stage { height:220px; } .fluenty-mascot-3d { height:230px; } .stage { padding:1rem; } .controls { gap:.9rem; } }
 @media (prefers-reduced-motion:reduce) { .fluenty-mascot-3d { scroll-behavior:auto; } }
+
+
+/* Stable mascot viewport: the character may animate, but its layout box never moves. */
+.mascot-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(100%, 360px);
+  height: clamp(210px, 30vw, 270px);
+  min-height: 210px;
+  margin: .5rem auto;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.mascot-stage > .robot,
+.mascot-stage > .fluenty-mascot-3d {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: center;
+}
+.mascot-stage > .robot {
+  width: min(100%, 250px);
+  height: auto;
+  max-height: 100%;
+  margin: 0;
+  display: block;
+  z-index: 1;
+}
+.mascot-stage > .fluenty-mascot-3d {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  z-index: 2;
+}
+.mascot-stage > .fluenty-mascot-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mascot-stage:has(.fluenty-mascot-3d[data-model-ready="true"]) > .robot {
+  visibility: hidden;
+  opacity: 0;
+}
+@media (max-width: 700px) {
+  .stage { padding: 1rem; }
+  .mascot-stage {
+    width: min(100%, 320px);
+    height: 230px;
+    min-height: 230px;
+    margin: .35rem auto .6rem;
+  }
+  .mascot-stage > .robot {
+    width: min(100%, 225px);
+    max-height: 220px;
+  }
+  .controls { gap: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-stage > .robot .float,
+  .mascot-stage > .robot .eyes,
+  .mascot-stage > .robot .ring { animation: none !important; }
+}
