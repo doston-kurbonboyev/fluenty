@@ -5,7 +5,6 @@ import { api } from '../lib/api';
 import { record, speak, hush, unlockSpeech, canSpeak, type Recorder } from '../lib/speech';
 import { clock } from '../lib/stats';
 import { Robot, type Mood } from '../components/Robot';
-import { ThreeMascot, type MascotHandle } from '../components/ThreeMascot';
 import { Report } from '../components/Report';
 import { useProfile } from '../App';
 
@@ -37,7 +36,7 @@ export function Talk() {
   const alive = useRef(true);
   const busy = useRef(false);
   const mutedRef = useRef(false);
-  const robot = useRef<MascotHandle>(null);
+  const robot = useRef<SVGSVGElement>(null);
   const end = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -85,7 +84,7 @@ export function Talk() {
     await reply();
   }
 
-  const setLevel = (n: number) => robot.current?.setLevel(n);
+  const setLevel = (n: number) => robot.current?.style.setProperty('--level', String(n));
 
   async function finishRecording() {
     const rec = recorder.current;
@@ -158,7 +157,7 @@ export function Talk() {
     <section className="card stage ready">
       <h1>Free Talk</h1>
       <p className="muted">{topic ? `Topic: ${topic}` : 'Talk about anything'} · Level {profile.level}</p>
-      <div className="mascot-stage"><Robot mood={error ? 'error' : 'idle'} /><ThreeMascot mood={error ? 'error' : 'idle'} compact /></div>
+      <div className="mascot-stage"><Robot mood={error ? 'error' : 'idle'} /></div>
       <button className="btn" onClick={start}>Start conversation</button>
       <p className="muted small">Your audio is sent to Groq to be turned into text and is not stored by Fluently. Transcripts are saved to your account.</p>
       {error && <p className="error" role="alert">{error}</p>}
@@ -177,7 +176,7 @@ export function Talk() {
           {mood === 'thinking' && <p className="bubble assistant">• • •</p>}
           <div ref={end} />
         </div>
-        <div className="mascot-stage"><Robot mood={mood} /><ThreeMascot ref={robot} mood={mood} /></div>
+        <div className="mascot-stage"><Robot ref={robot} mood={mood} /></div>
         <p className="pill status" role="status">{STATUS[mood]}</p>
         {error && <p className="error" role="alert">{error} {needsRetry && <button className="link" onClick={reply}>Try again</button>}</p>}
         <div className="controls">
