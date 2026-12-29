@@ -88,3 +88,17 @@ progress::-moz-progress-bar { background:#0fb981; }
 /* Keep the microphone button on screen during a conversation. */
 .room .mascot { height:300px; }
 @media (max-width:700px) { .room .mascot { height:200px; } .room .scroll { height:22vh; min-height:130px; } }
+
+/* Expressive eye tracking and natural blinks for the Fluenty companion */
+.robot .eye-glints { transition:transform .42s cubic-bezier(.2,.8,.2,1), opacity .2s ease; }
+.robot .eye-glints.listening { transform:translateX(-2px) translateY(1px); }
+.robot .eye-glints.thinking { transform:translateX(4px) translateY(-4px); }
+.robot .eye-glints.idle { animation:mascot-eye-drift 7s ease-in-out infinite; }
+.robot .eyes { transform-origin:160px 132px; animation:mascot-blink 5.8s infinite; }
+.robot.listening .eyes { animation:mascot-listen-blink 4.2s infinite; }
+.robot.thinking .eyes { animation:mascot-think-blink 3.8s infinite; }
+@keyframes mascot-eye-drift { 0%,38%,100% { transform:translate(0,0); } 45%,53% { transform:translate(2px,-1px); } 60%,68% { transform:translate(-2px,0); } }
+@keyframes mascot-blink { 0%,43%,46%,88%,91%,100% { transform:scaleY(1); } 44.5%,89.5% { transform:scaleY(.08); } }
+@keyframes mascot-listen-blink { 0%,72%,75%,100% { transform:scaleY(1); } 73.5% { transform:scaleY(.08); } }
+@keyframes mascot-think-blink { 0%,34%,37%,100% { transform:scaleY(1); } 35.5% { transform:scaleY(.08); } }
+@media (prefers-reduced-motion:reduce) { .robot .eye-glints,.robot .eyes { animation:none !important; transition:none !important; } }
