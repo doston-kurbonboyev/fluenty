@@ -5,7 +5,7 @@ import { week, streak, minutes } from '../lib/stats';
 import { topicOfDay } from '../lib/topics';
 import { useProfile } from '../App';
 import { Report } from '../components/Report';
-import { Robot } from '../components/Robot';
+import { Mascot } from '../components/Mascot';
 
 /** Loads the student's conversations, newest first. */
 function useConversations() {
@@ -62,7 +62,7 @@ export function Home() {
           <p className="muted">Your level: {profile.level} · <Link to="/profile">change</Link></p>
           <Link className="btn" to="/talk">Start speaking</Link>
         </div>
-        <Robot mood="idle" />
+        <Mascot mood="idle" />
       </section>
       <div className="grid two">
         <Link className="card tint" to="/talk"><h3>Free Talk →</h3><p>Talk about anything you like.</p></Link>

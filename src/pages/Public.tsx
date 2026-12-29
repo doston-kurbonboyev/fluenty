@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
-import { Logo, Robot } from '../components/Robot';
+import { Logo } from '../components/Robot';
+import { Mascot } from '../components/Mascot';
 
 export function Landing() {
   return (
@@ -14,7 +15,7 @@ export function Landing() {
           <Link className="btn" to="/register">Start speaking</Link>
           <p className="muted">Free to use, with daily limits so everyone gets a turn.</p>
         </div>
-        <Robot mood="idle" />
+        <Mascot mood="idle" />
       </section>
       <section className="grid three">
         <article className="card"><h3>Talk about anything</h3><p>Football, films, science or your day. The conversation follows you.</p></article>
