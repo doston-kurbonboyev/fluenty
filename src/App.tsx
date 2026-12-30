@@ -8,6 +8,7 @@ import { AuthPage, linkError } from './pages/Auth';
 import { Home, History, Detail, Progress, Settings } from './pages/Student';
 import { Talk } from './pages/Talk';
 import { Writing } from './pages/Writing';
+import { Reading } from './pages/Reading';
 
 const Ctx = createContext<{ profile: Profile; reload: () => Promise<void> } | null>(null);
 export const useProfile = () => useContext(Ctx)!;
@@ -60,6 +61,7 @@ export function App() {
             <NavLink to="/" end><span className="nav-icon">⌂</span><span>Home</span></NavLink>
             <NavLink to="/talk"><span className="nav-icon">◉</span><span>Free Talk</span></NavLink>
             <NavLink to="/writing"><span className="nav-icon">✎</span><span>Writing</span></NavLink>
+            <NavLink to="/reading"><span className="nav-icon">▤</span><span>Reading</span></NavLink>
             <NavLink to="/history"><span className="nav-icon">◷</span><span>History</span></NavLink>
             <NavLink to="/progress"><span className="nav-icon">↗</span><span>Progress</span></NavLink>
             <NavLink to="/profile"><span className="nav-icon">✧</span><span>Profile</span></NavLink>
@@ -70,6 +72,7 @@ export function App() {
             <Route path="/" element={<Home />} />
             <Route path="/talk" element={<Talk key={visit} />} />
             <Route path="/writing" element={<Writing />} />
+            <Route path="/reading" element={<Reading />} />
             <Route path="/history" element={<History />} />
             <Route path="/history/:id" element={<Detail />} />
             <Route path="/progress" element={<Progress />} />
