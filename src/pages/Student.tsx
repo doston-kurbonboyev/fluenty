@@ -196,24 +196,19 @@ export function Settings() {
   return (
     <div className="profile-page">
       <section className="profile-hero">
-        <div className="profile-hero-orbit" aria-hidden="true" />
+        
         <div className="profile-avatar-wrap" aria-label="Profile portrait">
           <div className="profile-avatar profile-avatar-static">
-            <img className="profile-avatar-image" src="https://cdn.creativeclaw.co/u/68840ffe/images/8dae4477-8be3-4783-9634-c080f6cb51d9.png" alt="Profile portrait" />
+            <img className="profile-avatar-image" src="/images/fluently-profile-robot.webp" alt="Fluently robot profile character" />
           </div>
           <span className="profile-avatar-status" aria-hidden="true" />
         </div>
         <div className="profile-identity">
-          <span className="profile-level-pill"><span /> {profile.level} · {levelNames[profile.level] || 'English learner'}</span>
+          <div className="profile-track-pills" aria-label="Learning programmes"><span className="profile-track-pill">IELTS</span><span className="profile-track-pill">General English</span></div>
           <h1>{profile.display_name || 'Your profile'}</h1>
           <p>Every conversation brings you closer to fluency.</p>
           <div className="profile-hero-meta"><span>FLUENTLY LEARNER</span><span className="profile-meta-dot" /><span>PERSONAL LEARNING SPACE</span></div>
         </div>
-        <div className="profile-hero-action">
-          <button className="profile-edit-hero" type="button" onClick={() => { setTab('settings'); setMessage(''); }}>Edit profile <span aria-hidden="true">↗</span></button>
-        </div>
-        <div className="profile-mountain profile-mountain-back" aria-hidden="true" />
-        <div className="profile-mountain profile-mountain-front" aria-hidden="true" />
       </section>
 
 
