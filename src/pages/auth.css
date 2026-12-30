@@ -17,6 +17,8 @@ body:has(.auth) { background: #061C15; }
   left: calc(50% - var(--w) / 2);
   top: calc(var(--scene) / 2 - var(--w) * 0.73);
 }
+.auth .auth-idle { opacity: 0; transition: opacity .4s; }
+.auth .auth-idle.on { opacity: 1; }
 .auth-scene::after { content: ""; position: absolute; inset: auto 0 0; height: 24px; background: linear-gradient(transparent, var(--bg)); }
 
 .auth-main { position: relative; max-width: 420px; margin: 0 auto; padding: 8px 28px 32px; }

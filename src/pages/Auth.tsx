@@ -36,13 +36,17 @@ function useMedia(query: string) {
   return matches;
 }
 
-/** Plays once and stays on the last frame. With reduced motion, only the last frame is shown. */
+/** Plays the conversation once, then loops the two sitting by the fire. With reduced motion, one still frame. */
 function Scene() {
   const wide = useMedia('(min-width: 900px)');
   const still = useMedia('(prefers-reduced-motion: reduce)');
-  const src = `/videos/fluently-${wide ? 'desktop' : 'mobile'}-10s.mp4`;
+  const size = wide ? 'desktop' : 'mobile';
+  const src = `/videos/fluently-${size}-10s.mp4`;
   const [failed, setFailed] = useState('');
+  const [idleFor, setIdleFor] = useState(''); // the video whose conversation has finished
   const video = useRef<HTMLVideoElement>(null);
+  const loop = useRef<HTMLVideoElement>(null);
+  const idle = !still && idleFor === src;
   const lastFrame = (v: HTMLVideoElement) => { v.pause(); v.currentTime = Math.max(0, v.duration - 0.05); };
 
   useEffect(() => {
@@ -59,7 +63,17 @@ function Scene() {
         <video key={src} ref={video} src={src} muted playsInline autoPlay={!still} preload="auto"
           aria-label="Two friends chatting in English by a campfire"
           onLoadedMetadata={(e) => { if (still) lastFrame(e.currentTarget); }}
+          onEnded={() => {
+            const l = loop.current;
+            if (still || !l) return;
+            l.muted = true;
+            l.play().then(() => setIdleFor(src)).catch(() => {}); // if it can't play, keep the last frame
+          }}
           onError={() => setFailed(src)} />
+      )}
+      {failed !== src && !still && (
+        <video key={`${size}-idle`} ref={loop} src={`/videos/fluently-${size}-idle.mp4`} muted playsInline loop preload="auto"
+          className={idle ? 'auth-idle on' : 'auth-idle'} aria-hidden="true" />
       )}
     </div>
   );
