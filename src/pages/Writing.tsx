@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { api } from '../lib/api';
 
-type Mode = 'translate' | 'paragraph' | 'task1';
-type Level = 'beginner' | 'intermediate' | 'advanced';
+type Mode = 'translate' | 'paragraph' | 'task1' | 'task2';
+type Level = 'intermediate' | 'advanced' | 'c2';
 type Check = { correct: boolean; corrected: string; explanation: string; errors: { type: string; detail: string }[]; alternatives: string[]; vocabulary: { word: string; meaning: string }[] };
 
 const tasks: Record<Level, string[]> = {
@@ -15,7 +15,7 @@ const sampleGraph = { title: 'Average monthly visitors to a city museum', years:
 export function Writing() {
   const [mode, setMode] = useState<Mode>('translate');
   const [level, setLevel] = useState<Level>('intermediate');
-  const [exam, setExam] = useState<'IELTS' | 'Multilevel'>('IELTS');
+  
   const [index, setIndex] = useState(0);
   const [customSource, setCustomSource] = useState('');
   const [answer, setAnswer] = useState('');
@@ -35,7 +35,7 @@ export function Writing() {
     if (!answer.trim() || busy) return;
     setBusy(true); setError(''); setCheck(null);
     try {
-      const result = await api<Check>('writing-check', JSON.stringify({ sentence: answer.trim(), source, level, exam }));
+      const result = await api<Check>('writing-check', JSON.stringify({ sentence: answer.trim(), source, level, mode }));
       setCheck(result);
       setHistory(old => [...old, { source, answer: answer.trim(), correct: result.correct }]);
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not check this sentence.'); }
@@ -47,13 +47,13 @@ export function Writing() {
   return <div className="writing-page">
     <header className="writing-heading"><div><span className="eyebrow">FLUENTY · WRITING LAB</span><h1>Write with purpose.</h1><p className="muted">Build accuracy sentence by sentence, then turn it into confident writing.</p></div><div className="writing-score"><strong>{accuracy}%</strong><span>session accuracy</span><small>{history.length} checked</small></div></header>
     <div className="writing-toolbar">
-      <div className="segmented"><button className={exam === 'IELTS' ? 'selected' : ''} onClick={() => setExam('IELTS')}>IELTS</button><button className={exam === 'Multilevel' ? 'selected' : ''} onClick={() => setExam('Multilevel')}>Multilevel</button></div>
-      <label>Level<select value={level} onChange={e => {setLevel(e.target.value as Level);setIndex(0);setCheck(null);setAnswer('');}}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
+      
+      <label>Level<select value={level} onChange={e => {setLevel(e.target.value as Level);setIndex(0);setCheck(null);setAnswer('');}}><option value="intermediate">Intermediate · B1–B2</option><option value="advanced">Advanced · C1</option><option value="c2">C2 · Proficient</option></select></label>
     </div>
     <div className="writing-modes">
       <button className={mode === 'translate' ? 'active' : ''} onClick={() => setMode('translate')}><span>01</span><b>Translate</b><small>Sentence-by-sentence</small></button>
       <button className={mode === 'paragraph' ? 'active' : ''} onClick={() => setMode('paragraph')}><span>02</span><b>Paragraph builder</b><small>Flow and cohesion</small></button>
-      <button className={mode === 'task1' ? 'active' : ''} onClick={() => setMode('task1')}><span>03</span><b>IELTS Task 1</b><small>Charts and reports</small></button>
+      <button className={mode === 'task1' ? 'active' : ''} onClick={() => setMode('task1')}><span>03</span><b>IELTS Task 1</b><small>Charts and reports</small></button><button className={mode === 'task2' ? 'active' : ''} onClick={() => setMode('task2')}><span>04</span><b>IELTS Task 2</b><small>Essays and arguments</small></button>
     </div>
 
     {mode === 'translate' && <section className="writing-workspace">
