@@ -705,3 +705,12 @@ body:has(.shell) {
 @media(max-width:760px){.home-dashboard{gap:1rem}.home-welcome{grid-template-columns:minmax(0,1fr) 155px;min-height:225px;padding:1.35rem;border-radius:24px}.home-mascot-stage{min-height:155px}.home-mascot-stage .robot{width:155px;max-height:160px}.home-welcome-note{font-size:.88rem;margin:.8rem 0 1rem}.home-primary-action{padding:.68rem .95rem;font-size:.85rem}.home-practice-grid,.home-focus-grid,.home-bottom-grid{gap:.65rem}.home-practice-card{min-height:105px;padding:.9rem;gap:.7rem}.home-practice-icon{width:40px;height:40px;border-radius:13px}.home-practice-copy small{font-size:.72rem}.home-focus-card,.home-data-panel{padding:1rem}.home-panel-heading{align-items:flex-start}.home-panel-heading a{font-size:.68rem}}
 @media(max-width:520px){.home-welcome{grid-template-columns:minmax(0,1fr) 104px;min-height:205px;padding:1.15rem}.home-welcome h1{font-size:1.8rem}.home-welcome-note{max-width:260px;font-size:.79rem}.home-mascot-stage{min-height:125px}.home-mascot-stage .robot{width:112px;max-height:125px}.home-practice-grid,.home-focus-grid,.home-bottom-grid{grid-template-columns:1fr}.home-practice-card{min-height:88px}.home-focus-card{padding:1rem 1.1rem}.home-bottom-grid .home-data-panel{min-height:0}.home-panel-heading h2{font-size:.98rem}.home-section-heading h2{font-size:1.12rem}}
 @media(prefers-reduced-motion:reduce){.home-primary-action,.home-practice-card,.home-goal-track span{transition:none}}
+
+
+/* Public landing hero: use the lightweight inline SVG mascot, not the 3D iframe.
+   This removes external Three.js/CDN/model startup from the first screen. */
+.landing .hero>.landing-mascot{display:grid;place-items:center;width:100%;max-width:440px;height:420px;justify-self:center;position:relative;isolation:isolate}
+.landing .hero>.landing-mascot:before{content:"";position:absolute;z-index:-1;width:72%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(118,224,184,.22),rgba(118,224,184,.08) 48%,transparent 72%);filter:blur(10px)}
+.landing .hero>.landing-mascot .robot{display:block;width:100%;max-width:390px;height:auto;max-height:390px;overflow:visible;filter:drop-shadow(0 18px 24px rgba(20,93,70,.12))}
+@media(max-width:700px){.landing .hero>.landing-mascot{height:280px;max-width:300px}.landing .hero>.landing-mascot .robot{max-width:270px;max-height:270px}}
+@media(prefers-reduced-motion:reduce){.landing .hero>.landing-mascot .robot *{animation:none!important}}
