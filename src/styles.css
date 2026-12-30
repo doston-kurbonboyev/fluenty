@@ -314,7 +314,7 @@ progress::-moz-progress-bar { background:#0fb981; }
 .nav-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;background:#f0f5f6;color:#748699;font-size:1.1rem;transition:background .2s,color .2s,transform .2s}
 .shell nav a.active .nav-icon{background:linear-gradient(145deg,#bdf4d9,#dff9ed);color:#07865f;box-shadow:inset 0 1px 1px rgba(255,255,255,.8)}
 .shell nav a:hover .nav-icon{transform:scale(1.06)}
-/* Avatar sticker picker */
+/* Avatar sticker picker — scoped to the profile avatar UI */
 .profile-avatar-sticker{position:relative;display:grid;place-items:center;padding:0;border:0;cursor:pointer;overflow:visible}
 .profile-avatar-sticker>.avatar-sprite-hero{display:block;position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 5px rgba(13,42,55,.2));transform:translateY(-3px) scale(1.06);transition:transform .2s}
 .profile-avatar-sticker:hover>.avatar-sprite-hero{transform:translateY(-6px) scale(1.1) rotate(-3deg)}
@@ -326,50 +326,6 @@ progress::-moz-progress-bar { background:#0fb981; }
 .profile-avatar-sticker>small{position:absolute;bottom:-8px;padding:.18rem .48rem;border:2px solid #164e56;border-radius:999px;background:#e5fff3;color:#087a59;font-size:.48rem;font-weight:900;letter-spacing:.08em}
 .profile-avatar-change{position:absolute;z-index:3;left:2.3rem;bottom:1.45rem;padding:.55rem .8rem;border:1px solid rgba(174,255,225,.42);border-radius:999px;background:rgba(7,49,57,.32);color:#e8fff5;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,transform .2s}
 .profile-avatar-change:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
-.sticker-mint{background:radial-gradient(circle at 30% 20%,#d6fff0,#55cfa7 65%,#148d6a)!important}
-.sticker-blue{background:radial-gradient(circle at 30% 20%,#d7edff,#6fb6e9 65%,#3879b4)!important}
-.sticker-violet{background:radial-gradient(circle at 30% 20%,#f1ddff,#b18ce9 65%,#7550b3)!important}
-.sticker-sky{background:radial-gradient(circle at 30% 20%,#e0faff,#74cfe4 65%,#398aa5)!important}
-.sticker-orange{background:radial-gradient(circle at 30% 20%,#fff0d9,#f4a15c 65%,#b85b2d)!important}
-.sticker-lime{background:radial-gradient(circle at 30% 20%,#eaffd7,#9ad66e 65%,#4e9747)!important}
-.sticker-amber{background:radial-gradient(circle at 30% 20%,#fff4cb,#e8bb54 65%,#aa7627)!important}
-.sticker-silver{background:radial-gradient(circle at 30% 20%,#fff,#aebfc9 65%,#667d8d)!important}
-.sticker-ice{background:radial-gradient(circle at 30% 20%,#fff,#bdeaf5 65%,#6eabbc)!important}
-.sticker-rose{background:radial-gradient(circle at 30% 20%,#ffe6ef,#f2a7bd 65%,#b96785)!important}
-.sticker-honey{background:radial-gradient(circle at 30% 20%,#fff2d9,#eab46b 65%,#a96c35)!important}
-.sticker-green{background:radial-gradient(circle at 30% 20%,#e7ffe5,#83d18d 65%,#3c8a58)!important}
-.sticker-grey{background:radial-gradient(circle at 30% 20%,#f8f8f8,#b8c2c4 65%,#6f8184)!important}
-.sticker-mono{background:radial-gradient(circle at 30% 20%,#fff,#d7e0e3 65%,#87979d)!important}
-.sticker-teal{background:radial-gradient(circle at 30% 20%,#d6fff7,#65c8b7 65%,#267f79)!important}
-.sticker-pink{background:radial-gradient(circle at 30% 20%,#ffe5f5,#e89acb 65%,#a75c9c)!important}
-.sticker-peach{background:radial-gradient(circle at 30% 20%,#fff0e6,#eeb59c 65%,#b8735e)!important}
-.sticker-navy{background:radial-gradient(circle at 30% 20%,#d9ecff,#7195bb 65%,#344f79)!important}
-.sticker-purple{background:radial-gradient(circle at 30% 20%,#f1e4ff,#aa83d8 65%,#674a9c)!important}
-.sticker-lavender{background:radial-gradient(circle at 30% 20%,#fff0ff,#c3a5e8 65%,#8266ae)!important}
-.sticker-rainbow{background:conic-gradient(from 40deg,#f8c2d8,#f6d69b,#b5e9c8,#9ed9f1,#c9b7f4,#f8c2d8)!important}
-.sticker-emerald{background:radial-gradient(circle at 30% 20%,#d7ffe9,#69c99b 65%,#25845d)!important}
-.sticker-cocoa{background:radial-gradient(circle at 30% 20%,#f5e0ca,#b68b6e 65%,#704d3e)!important}
-.sticker-gold{background:radial-gradient(circle at 30% 20%,#fff0b9,#e5b84e 65%,#a97925)!important}
-.sticker-sun{background:radial-gradient(circle at 30% 20%,#fff8c9,#f7cf55 65%,#c18a22)!important}
-.sticker-leaf{background:radial-gradient(circle at 30% 20%,#e9ffdb,#9ad77b 65%,#4c9a57)!important}
-.sticker-neon{background:radial-gradient(circle at 30% 20%,#d9fff6,#63e0c3 65%,#267c8d)!important}
-.sticker-aqua{background:radial-gradient(circle at 30% 20%,#e0ffff,#7bd9d1 65%,#398f9c)!important}
-.sticker-coral{background:radial-gradient(circle at 30% 20%,#ffe5df,#f19a87 65%,#b85f59)!important}
-.avatar-modal-backdrop{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:1rem;background:rgba(12,27,42,.58);backdrop-filter:blur(8px);animation:avatar-fade .18s ease-out}
-.avatar-modal{width:min(720px,100%);max-height:min(88vh,850px);overflow:auto;padding:1.4rem;border:1px solid rgba(255,255,255,.7);border-radius:25px;background:#f9fcfb;box-shadow:0 30px 90px rgba(5,25,34,.3);animation:avatar-rise .22s cubic-bezier(.2,.8,.2,1)}
-.avatar-modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.1rem}
-.avatar-modal-head h2{margin:.35rem 0 .2rem;font-size:1.55rem;letter-spacing:-.04em}
-.avatar-modal-head p{margin:0;color:var(--muted);font-size:.84rem}
-.avatar-close{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid #e0e8eb;border-radius:12px;background:#fff;color:#43536a;font-size:1.45rem;cursor:pointer}
-.avatar-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.7rem}
-.avatar-option{position:relative;display:flex;flex-direction:column;align-items:center;gap:.45rem;min-width:0;padding:.55rem .25rem .65rem;border:1px solid rgba(214,226,229,.9);border-radius:16px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
-.avatar-option:hover{transform:translateY(-3px);border-color:#8bd9b8;box-shadow:0 9px 22px rgba(21,111,79,.12)}
-.avatar-option.selected{border:2px solid #0ba878;padding:calc(.55rem - 1px) calc(.25rem - 1px) calc(.65rem - 1px);background:#f2fff8;box-shadow:0 0 0 3px rgba(11,168,120,.1)}
-.avatar-option-art:not(.avatar-sprite){display:grid;place-items:center;width:74px;height:74px;border:1px solid rgba(255,255,255,.65);border-radius:24px;box-shadow:inset 0 2px 5px rgba(255,255,255,.8),inset 0 -5px 10px rgba(20,50,65,.08),0 7px 12px rgba(28,67,76,.12);font-size:2.65rem;line-height:1;filter:saturate(1.08)}
-.avatar-option>small{overflow:hidden;width:100%;color:#536378;font-size:.68rem;font-weight:700;text-overflow:ellipsis;white-space:nowrap;text-align:center}
-.avatar-option.selected>small{color:#067b57}
-.avatar-option>i{position:absolute;top:.35rem;right:.35rem;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#0ba878;color:white;font-size:.7rem;font-style:normal;font-weight:900}
-.avatar-modal-foot{margin:.95rem 0 0;padding-top:.8rem;border-top:1px solid #e7edef;color:#7c8999;font-size:.7rem;text-align:center}
 @keyframes avatar-fade{from{opacity:0}to{opacity:1}}
 @keyframes avatar-rise{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:700px){
