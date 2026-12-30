@@ -1,16 +1,18 @@
 import { ApiError, auth, groq, handle, json, quota } from './_lib.js';
 
-const modes = ['translate','paragraph','task1','task2'];
-const levels = ['intermediate','advanced','c2'];
+type Mode = 'translate'|'paragraph'|'task1'|'task2';
+type Level = 'intermediate'|'advanced'|'c2';
+const modes: Mode[] = ['translate','paragraph','task1','task2'];
+const levels: Level[] = ['intermediate','advanced','c2'];
 
 export const POST = handle(async (request) => {
   const { db } = await auth(request);
   const body = await request.json().catch(() => ({}));
-  const mode = modes.includes(body.mode) ? body.mode : 'translate';
-  const level = levels.includes(body.level) ? body.level : 'intermediate';
+  const mode: Mode = modes.includes(body.mode as Mode) ? body.mode as Mode : 'translate';
+  const level: Level = levels.includes(body.level as Level) ? body.level as Level : 'intermediate';
   const completed = Math.max(0, Math.min(30, Number(body.completed) || 0));
   const weaknesses = Array.isArray(body.weaknesses)
-    ? body.weaknesses.filter((x) => typeof x === 'string').slice(0, 8)
+    ? body.weaknesses.filter((x: unknown): x is string => typeof x === 'string').slice(0, 8)
     : [];
   const personalised = completed >= 3 && weaknesses.length > 0;
   await quota(db, 'turn', Number(process.env.DAILY_TURNS ?? 40));
