@@ -17,7 +17,7 @@ export const POST = handle(async (request) => {
  'Create exactly '+counts.join(', ')+' questions for passages '+nums.join(', ')+'. Vary order and question types; do not always start with True/False/Not Given. Mix true_false_not_given, yes_no_not_given, multiple_choice, matching_headings, matching_information, sentence_completion, summary_completion and short_answer. Use a natural mix, not all types every time.',
  'Every answer must be supported by the passage. Matching questions need options. Completion prompts must state word limit. True/false options exactly TRUE, FALSE, NOT GIVEN. Yes/no options exactly YES, NO, NOT GIVEN. Multiple choice has 3–4 options.',
  'Return only JSON: {passages:[{number,title,topic,text,paragraphs:[{label,text}],questions:[{number,type,prompt,options,answer,explanation,evidence}]}]}. Sequential question numbers. No markdown or commentary.'
- ].join('\\n');
+ ].join(String.fromCharCode(10));
  const out=await groq('/chat/completions',JSON.stringify({model:process.env.CHAT_MODEL??'openai/gpt-oss-20b',messages:[{role:'system',content:system},{role:'user',content:JSON.stringify({mode,passageNumbers:nums,questionCounts:counts,makeNewEveryTime:true})}],response_format:{type:'json_object'},max_completion_tokens:full?7000:3600,temperature:0.96}));
  const raw=out.choices?.[0]?.message?.content?.trim(); if(!raw) throw new ApiError(502,'Fluenty could not create the reading practice. Try again.');
  let result:any; try{result=JSON.parse(raw);}catch{throw new ApiError(502,'The generated reading practice was incomplete. Try again.');}

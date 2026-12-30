@@ -1,7 +1,7 @@
 import { createDecipheriv, createHash } from 'node:crypto';
 import { ApiError, auth, handle, json } from './_lib.js';
-const normalize=(s:string)=>s.trim().toLowerCase().replace(/[“”\"'.!?;,]/g,'').replace(/\\s+/g,' ');
-const matches=(given:string,expected:string)=>{const g=normalize(given),a=normalize(expected);return Boolean(g)&&(g===a||a.split(/\\s*\\/\\s*|\\s+or\\s+/).some(x=>x===g));};
+const normalize=(s:string)=>s.trim().toLowerCase().replace(/[“”\"'.!?;,]/g,'').replace(/\s+/g,' ');
+const matches=(given:string,expected:string)=>{const g=normalize(given),a=normalize(expected);return Boolean(g)&&(g===a||a.split(/\s*\/\s*|\s+or\s+/).some(x=>x===g));};
 export const POST=handle(async(request)=>{
  await auth(request);
  const body=await request.json().catch(()=>({}));

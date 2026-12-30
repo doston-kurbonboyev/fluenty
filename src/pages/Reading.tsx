@@ -7,8 +7,6 @@ type Passage={number:number;title:string;topic:string;text:string;paragraphs:{la
 type ReadingSet={mode:string;passages:Passage[];durationSeconds:number;generatedAt:string;answerToken:string};
 type ReadingResult={correct:number;total:number;percent:number;details:{passage:number;number:number;given:string;answer:string;correct:boolean;explanation:string;evidence:string}[]};
 const cards=[{id:'1',title:'Passage 1',sub:'Factual and descriptive reading practice',time:'20 minutes'},{id:'2',title:'Passage 2',sub:'Explanations, details and connected ideas',time:'20 minutes'},{id:'3',title:'Passage 3',sub:'Complex ideas and deeper analysis',time:'20 minutes'},{id:'full',title:'Full Reading Test',sub:'Three passages and 40 questions',time:'60 minutes'}];
-const typeNames:Record<QType,string>={true_false_not_given:'TRUE / FALSE / NOT GIVEN',yes_no_not_given:'YES / NO / NOT GIVEN',multiple_choice:'MULTIPLE CHOICE',matching_headings:'MATCHING HEADINGS',matching_information:'MATCHING INFORMATION',sentence_completion:'SENTENCE COMPLETION',summary_completion:'SUMMARY COMPLETION',short_answer:'SHORT ANSWER'};
-const norm=(s:string)=>s.trim().toLowerCase().replace(/[“”\"'.!?;,]/g,'').replace(/\s+/g,' ');
 function correct(g:string,a:string){const x=norm(g),y=norm(a);return !!x&&(x===y||y.split(/\s*\/\s*|\s+or\s+/).some(v=>v===x));}
 function clock(n:number){return String(Math.floor(Math.max(0,n)/60)).padStart(2,'0')+':'+String(Math.max(0,n)%60).padStart(2,'0');}
 export function Reading(){
