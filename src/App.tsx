@@ -3,7 +3,8 @@ import { Link, NavLink, Navigate, Route, Routes, useNavigate, useLocation } from
 import type { Session } from '@supabase/supabase-js';
 import { supabase, configured, type Profile } from './lib/supabase';
 import { Logo } from './components/Robot';
-import { Landing, AuthPage } from './pages/Public';
+import { Landing } from './pages/Public';
+import { AuthPage, linkError } from './pages/Auth';
 import { Home, History, Detail, Progress, Settings } from './pages/Student';
 import { Talk } from './pages/Talk';
 import { Writing } from './pages/Writing';
@@ -39,7 +40,7 @@ export function App() {
   if (session === undefined) return <p className="center">Loading…</p>;
   if (!session) return (
     <Routes>
-      <Route path="/" element={<Landing />} />
+      <Route path="/" element={linkError.value ? <Navigate to="/login" replace /> : <Landing />} />
       <Route path="/login" element={<AuthPage mode="login" />} />
       <Route path="/register" element={<AuthPage mode="register" />} />
       <Route path="*" element={<Navigate to="/" replace />} />
