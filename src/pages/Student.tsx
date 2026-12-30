@@ -229,7 +229,7 @@ export function Settings() {
                 <section className="profile-panel profile-activity">
                   <div className="profile-panel-heading"><div><span className="profile-heading-icon">⌁</span><h2>Your speaking activity</h2></div><Link to="/progress">Full progress ↗</Link></div>
                   <div className="profile-activity-main">
-                    <div className="profile-total-ring" style={{ '--ring-progress': totalSeconds > 0 ? '100%' : '0%' } as CSSProperties}>
+                    <div className="profile-total-ring" >
                       <div><strong>{minutes(totalSeconds)}</strong><span>total speaking</span></div>
                     </div>
                     <div className="profile-stat-list">
