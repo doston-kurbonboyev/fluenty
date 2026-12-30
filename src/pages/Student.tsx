@@ -54,31 +54,68 @@ export function Home() {
   const { rows, state } = useConversations();
   const today = week(rows)[6].seconds;
   const topic = topicOfDay(profile.level);
+  const goalSeconds = Math.max(60, profile.daily_goal_minutes * 60);
+  const goalPercent = Math.min(100, Math.round((today / goalSeconds) * 100));
+  const greeting = profile.display_name ? `Hello, ${profile.display_name}` : 'Hello';
+
   return (
-    <>
-      <section className="card welcome">
-        <div>
-          <h1>Hello{profile.display_name ? `, ${profile.display_name}` : ''}</h1>
-          <p className="muted">Your level: {profile.level} · <Link to="/profile">change</Link></p>
-          <Link className="btn" to="/talk">Start speaking</Link>
+    <div className="home-dashboard">
+      <section className="home-welcome">
+        <div className="home-welcome-copy">
+          <span className="home-eyebrow">YOUR ENGLISH SPACE</span>
+          <h1>{greeting}</h1>
+          <p className="home-level">Your level: <strong>{profile.level}</strong> <Link to="/profile">change</Link></p>
+          <p className="home-welcome-note">A little practice today moves you closer to fluency.</p>
+          <Link className="home-primary-action" to="/talk"><span aria-hidden="true">◉</span> Start speaking <span aria-hidden="true">↗</span></Link>
         </div>
-        <Mascot mood="idle" />
+        <div className="home-mascot-stage"><span className="home-mascot-glow" aria-hidden="true" /><Mascot mood="idle" /></div>
+        <div className="home-welcome-orbit home-orbit-one" aria-hidden="true" />
+        <div className="home-welcome-orbit home-orbit-two" aria-hidden="true" />
       </section>
-      <div className="grid two">
-        <Link className="card tint" to="/talk"><h3>Free Talk →</h3><p>Talk about anything you like.</p></Link>
-        <div className="card soon"><h3>Guided Practice</h3><p>General English and IELTS. Coming in the next version.</p></div>
-        <Link className="card" to={`/talk?topic=${encodeURIComponent(topic)}`}><small className="muted">Today's topic</small><h3>{topic} →</h3></Link>
-        <div className="card">
-          <small className="muted">Daily speaking goal</small>
-          <h3>{minutes(today)} of {profile.daily_goal_minutes} min</h3>
-          <progress max={profile.daily_goal_minutes * 60} value={today} />
+
+      <section className="home-section">
+        <div className="home-section-heading"><div><span className="home-section-kicker">KEEP MOVING FORWARD</span><h2>Your practice</h2></div></div>
+        <div className="home-practice-grid">
+          <Link className="home-practice-card home-practice-featured" to="/talk">
+            <span className="home-practice-icon" aria-hidden="true">◉</span>
+            <span className="home-practice-copy"><strong>Free Talk</strong><small>Talk about anything you like.</small></span>
+            <span className="home-card-arrow" aria-hidden="true">↗</span>
+          </Link>
+          <div className="home-practice-card home-practice-coming">
+            <span className="home-practice-icon" aria-hidden="true">✧</span>
+            <span className="home-practice-copy"><strong>Guided Practice</strong><small>General English and IELTS. Coming in the next version.</small></span>
+            <span className="home-coming-tag">COMING SOON</span>
+          </div>
         </div>
-      </div>
-      {state ?? <>
-        <section className="card"><h3>This week</h3><Chart rows={rows} /></section>
-        <section className="card"><h3>Recent conversations</h3><List rows={rows.slice(0, 3)} /></section>
-      </>}
-    </>
+      </section>
+
+      <section className="home-focus-grid">
+        <Link className="home-focus-card home-topic-card" to={`/talk?topic=${encodeURIComponent(topic)}`}>
+          <div className="home-focus-top"><span className="home-focus-icon" aria-hidden="true">✦</span><span className="home-focus-label">TODAY'S TOPIC</span><span className="home-card-arrow" aria-hidden="true">↗</span></div>
+          <h2>{topic}</h2>
+          <p>Today's topic</p>
+        </Link>
+        <section className="home-focus-card home-goal-card">
+          <div className="home-focus-top"><span className="home-focus-icon" aria-hidden="true">◎</span><span className="home-focus-label">DAILY SPEAKING GOAL</span></div>
+          <div className="home-goal-value"><strong>{minutes(today)}</strong><span>of {profile.daily_goal_minutes} min</span></div>
+          <div className="home-goal-track"><span style={{ width: goalPercent + '%' }} /></div>
+          <p>{goalPercent >= 100 ? 'Daily goal completed. Great work!' : goalPercent > 0 ? goalPercent + '% completed today.' : 'Your next step starts with one conversation.'}</p>
+        </section>
+      </section>
+
+      {state ? <section className="home-data-panel">{state}</section> : (
+        <section className="home-bottom-grid">
+          <div className="home-data-panel home-week-panel">
+            <div className="home-panel-heading"><div><span className="home-panel-icon" aria-hidden="true">▥</span><div><span className="home-section-kicker">YOUR CONSISTENCY</span><h2>This week</h2></div></div><Link to="/progress">Full progress ↗</Link></div>
+            <Chart rows={rows} />
+          </div>
+          <div className="home-data-panel home-recent-panel">
+            <div className="home-panel-heading"><div><span className="home-panel-icon" aria-hidden="true">◷</span><div><span className="home-section-kicker">PICK UP WHERE YOU LEFT OFF</span><h2>Recent conversations</h2></div></div><Link to="/history">View all ↗</Link></div>
+            <List rows={rows.slice(0, 3)} />
+          </div>
+        </section>
+      )}
+    </div>
   );
 }
 
