@@ -6,6 +6,7 @@ import { Logo } from './components/Robot';
 import { Landing, AuthPage } from './pages/Public';
 import { Home, History, Detail, Progress, Settings } from './pages/Student';
 import { Talk } from './pages/Talk';
+import { Writing } from './pages/Writing';
 
 const Ctx = createContext<{ profile: Profile; reload: () => Promise<void> } | null>(null);
 export const useProfile = () => useContext(Ctx)!;
@@ -57,6 +58,7 @@ export function App() {
           <nav>
             <NavLink to="/" end>Home</NavLink>
             <NavLink to="/talk">Free Talk</NavLink>
+            <NavLink to="/writing">Writing</NavLink>
             <NavLink to="/history">History</NavLink>
             <NavLink to="/progress">Progress</NavLink>
             <NavLink to="/profile">Profile</NavLink>
@@ -66,6 +68,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/talk" element={<Talk key={visit} />} />
+            <Route path="/writing" element={<Writing />} />
             <Route path="/history" element={<History />} />
             <Route path="/history/:id" element={<Detail />} />
             <Route path="/progress" element={<Progress />} />
