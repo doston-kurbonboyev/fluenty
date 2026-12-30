@@ -16,7 +16,8 @@ export function Writing() {
   const [mode, setMode] = useState<Mode>('translate');
   const [level, setLevel] = useState<Level>('intermediate');
   const [exam, setExam] = useState<'IELTS' | 'Multilevel'>('IELTS');
-  const [index, setIndex] = useState(0);\n  const [customSource, setCustomSource] = useState('');
+  const [index, setIndex] = useState(0);
+  const [customSource, setCustomSource] = useState('');
   const [answer, setAnswer] = useState('');
   const [check, setCheck] = useState<Check | null>(null);
   const [busy, setBusy] = useState(false);
