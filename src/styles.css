@@ -442,3 +442,21 @@ progress::-moz-progress-bar { background:#0fb981; }
  .profile-form-footer>small{max-width:none}
  .profile-form-footer .btn{width:100%}
 }
+
+
+/* Profile avatar composition: keep the portrait artwork larger than its orbit.
+   The circular halo is a backdrop, not a mask: shoulders stay inside it while
+   hair, ears, hands and other upper details can extend naturally beyond it. */
+.profile-avatar-wrap{isolation:isolate}
+.profile-avatar-wrap::before{content:"";position:absolute;z-index:0;inset:7px;border-radius:50%;background:radial-gradient(circle at 48% 38%,rgba(89,226,190,.34),rgba(36,151,151,.2) 62%,rgba(8,68,78,.16));box-shadow:inset 0 0 22px rgba(135,255,220,.12)}
+.profile-avatar-sticker{position:relative;z-index:1;overflow:visible}
+.profile-avatar-sticker>.avatar-sprite-hero{position:absolute;left:50%;bottom:-8px;width:clamp(146px,17vw,178px);height:clamp(146px,17vw,178px);overflow:hidden;transform:translateX(-50%) translateY(-2px);transform-origin:50% 80%;filter:drop-shadow(0 10px 8px rgba(3,25,35,.24));transition:transform .22s ease,filter .22s ease}
+.profile-avatar-sticker:hover>.avatar-sprite-hero{transform:translateX(-50%) translateY(-7px) scale(1.035);filter:drop-shadow(0 13px 10px rgba(3,25,35,.28))}
+.profile-avatar-sticker>.avatar-sprite-hero img{filter:none}
+.profile-avatar-status{z-index:3}
+@media(max-width:620px){
+  .profile-avatar-sticker>.avatar-sprite-hero{width:148px;height:148px;bottom:-7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .profile-avatar-sticker>.avatar-sprite-hero{transition:none}
+}
