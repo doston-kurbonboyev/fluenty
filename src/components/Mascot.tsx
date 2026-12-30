@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
-import { Robot, type Mood } from './Robot';
+import type { Mood } from './Robot';
 
 /** The 3D mascot (public/mascot.html). The drawn robot shows while it loads, and stays if 3D fails. */
 export const Mascot = forwardRef<SVGSVGElement, { mood: Mood }>(({ mood }, ref) => {
@@ -37,7 +37,7 @@ export const Mascot = forwardRef<SVGSVGElement, { mood: Mood }>(({ mood }, ref) 
 
   return (
     <div ref={box} className={`mascot ${status} mood-${mood}`} data-mood={mood}>
-      {status !== 'ready' && <Robot ref={ref} mood={mood} />}
+      {status !== 'ready' && <div className="mascot-placeholder" role="img" aria-label={status === 'failed' ? 'Fluently companion unavailable' : 'Loading Fluently companion'} />}
       {status !== 'failed' && (
         <iframe ref={frame} className={`mascot-frame mood-${mood}`} src="/mascot.html#embed" title="Fluently mascot" tabIndex={-1} scrolling="no" onLoad={() => post({ state })} />
       )}
