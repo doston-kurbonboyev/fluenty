@@ -1,9 +1,9 @@
 /* Reference-matched profile hero: wide cinematic card, large portrait, clean identity block. */
 .profile-page{width:100%;max-width:1480px;margin-inline:auto}
 .profile-hero{
-  min-height:460px;
-  gap:clamp(2rem,4vw,4.5rem);
-  padding:3.2rem clamp(2rem,5vw,5rem);
+  min-height:340px;
+  gap:clamp(1.5rem,3vw,3rem);
+  padding:2.2rem clamp(1.8rem,4vw,4rem);
   border-radius:34px;
   background:
     radial-gradient(ellipse at 78% 8%,rgba(91,220,187,.42),transparent 35%),
@@ -13,8 +13,8 @@
 }
 .profile-hero:after{background:linear-gradient(90deg,rgba(3,35,49,.12),transparent 75%)}
 .profile-avatar-wrap{
-  width:clamp(230px,22vw,320px);
-  height:clamp(230px,22vw,320px);
+  width:clamp(150px,15vw,205px);
+  height:clamp(150px,15vw,205px);
   padding:7px;
   border:3px solid rgba(87,236,203,.95);
   box-shadow:0 0 0 9px rgba(87,222,184,.11),0 0 42px rgba(91,236,194,.25);
@@ -54,8 +54,8 @@
 .profile-mountain{width:65%;height:88%;opacity:.42}
 .profile-tabs{margin-bottom:1.35rem}
 @media(max-width:900px){
-  .profile-hero{min-height:370px;gap:1.4rem;padding:2rem 1.8rem;border-radius:28px}
-  .profile-avatar-wrap{width:210px;height:210px}
+  .profile-hero{min-height:300px;gap:1.4rem;padding:2rem 1.8rem;border-radius:28px}
+  .profile-avatar-wrap{width:170px;height:170px}
   .profile-avatar-sticker>.avatar-sprite-hero{width:124%;height:124%;bottom:-8%}
   .profile-identity h1{font-size:clamp(1.65rem,4.2vw,2.8rem)}
   .profile-identity>p{font-size:1rem}
