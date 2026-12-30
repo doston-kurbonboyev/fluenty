@@ -304,7 +304,20 @@ export function Settings() {
 
       {tab === 'settings' && (
         <div className="profile-settings-layout">
-          <section className="profile-panel profile-settings-intro"><span className="profile-overline">YOUR ACCOUNT</span><h2>Make Fluently yours.</h2><p>Keep your learning details up to date so your practice stays aligned with your goals.</p><div className="profile-settings-level"><span>{profile.level}</span><div><strong>{levelNames[profile.level] || 'English learner'}</strong><small>Your current level</small></div></div></section>
+          <section className="profile-panel profile-settings-intro">
+            <div className="settings-intro-top"><span className="profile-overline">YOUR LEARNING IDENTITY</span><span className="settings-live-tag"><i /> ACTIVE</span></div>
+            <h2>Make every word count.</h2>
+            <p>Your English journey, shaped around your goals and the way you learn.</p>
+            <div className="settings-level-stage">
+              <div className="settings-level-glow" aria-hidden="true" />
+              <div className="settings-level-orbit settings-orbit-one" aria-hidden="true" />
+              <div className="settings-level-orbit settings-orbit-two" aria-hidden="true" />
+              <div className="settings-level-core"><strong>{profile.level}</strong><span>LEVEL</span></div>
+              <div className="settings-level-caption"><span>CURRENT LEVEL</span><strong>{levelNames[profile.level] || 'English learner'}</strong><small>Keep building your fluency.</small></div>
+            </div>
+            <div className="settings-cefr"><div className="settings-cefr-label"><span>CEFR JOURNEY</span><span>{profile.level} / C2</span></div><div className="settings-cefr-track">{['A2','B1','B2','C1','C2'].map((level) => <span key={level} className={['A2','B1','B2','C1','C2'].indexOf(level) <= ['A2','B1','B2','C1','C2'].indexOf(profile.level) ? 'reached' : ''}>{level}</span>)}</div></div>
+            <div className="settings-intro-note"><span>✦</span><p>Small, consistent conversations build lasting confidence.</p></div>
+          </section>
           <div className="profile-settings-forms">
             <form className="profile-panel profile-form" onSubmit={save}>
               <div className="profile-panel-heading"><div><span className="profile-heading-icon">✎</span><h2>Learning profile</h2></div></div>
