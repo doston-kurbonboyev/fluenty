@@ -28,8 +28,10 @@ export function Writing(){
  const wordCount=useMemo(()=>answer.trim()?answer.trim().split(/\s+/).length:0,[answer]);
  const modeAttempts=history.filter(x=>x.mode===mode);
  const accuracy=history.length?Math.round(history.filter(x=>x.correct).length/history.length*100):0;
- const weaknesses=modeAttempts.flatMap(x=>x.errors.map(e=>e.type+': '+e.detail)).slice(-8);
- const personalised=modeAttempts.length>=3&&weaknesses.length>0;
+ const errorCounts=modeAttempts.flatMap(x=>x.errors).reduce<Record<string,number>>((counts,e)=>{counts[e.type]=(counts[e.type]??0)+1;return counts;},{});
+ const repeatedTypes=Object.entries(errorCounts).filter(([,count])=>count>=2).map(([type])=>type);
+ const weaknesses=modeAttempts.flatMap(x=>x.errors.filter(e=>repeatedTypes.includes(e.type)).map(e=>e.type+': '+e.detail)).slice(-8);
+ const personalised=modeAttempts.length>=3&&repeatedTypes.length>0;
 
  useEffect(()=>{
   let active=true;
