@@ -54,14 +54,14 @@ export function App() {
     <Ctx.Provider value={{ profile, reload }}>
       <div className="shell">
         <aside>
-          <Link to="/"><Logo /></Link>
-          <nav>
-            <NavLink to="/" end>Home</NavLink>
-            <NavLink to="/talk">Free Talk</NavLink>
-            <NavLink to="/writing">Writing</NavLink>
-            <NavLink to="/history">History</NavLink>
-            <NavLink to="/progress">Progress</NavLink>
-            <NavLink to="/profile">Profile</NavLink>
+          <div className="app-brand-row"><Link to="/" className="app-brand"><Logo /><span className="brand-caption">YOUR ENGLISH SPACE</span></Link><Link to="/profile" className="mobile-profile-link" aria-label="Open profile">✦</Link></div>
+          <nav aria-label="Main navigation">
+            <NavLink to="/" end><span className="nav-icon">⌂</span><span>Home</span></NavLink>
+            <NavLink to="/talk"><span className="nav-icon">◉</span><span>Free Talk</span></NavLink>
+            <NavLink to="/writing"><span className="nav-icon">✎</span><span>Writing</span></NavLink>
+            <NavLink to="/history"><span className="nav-icon">◷</span><span>History</span></NavLink>
+            <NavLink to="/progress"><span className="nav-icon">↗</span><span>Progress</span></NavLink>
+            <NavLink to="/profile"><span className="nav-icon">✧</span><span>Profile</span></NavLink>
           </nav>
         </aside>
         <main>
