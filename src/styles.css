@@ -498,3 +498,23 @@ progress::-moz-progress-bar { background:#0fb981; }
  .profile-avatar-sticker>.avatar-sprite-hero{width:106px;height:106px}
  .avatar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Final static profile portrait: one selected gallery image, clipped to a
+   true circle. No picker, edit badge, animation, or decorative emoji. */
+.profile-avatar-wrap{width:168px;height:168px;flex:none;border-radius:50%;overflow:hidden;isolation:isolate}
+.profile-avatar-wrap::before{inset:0;border-radius:50%;z-index:0}
+.profile-avatar.profile-avatar-static{position:relative;z-index:1;display:block;width:100%;height:100%;padding:0;border:0;border-radius:50%;overflow:hidden;background:transparent;box-shadow:none;text-shadow:none}
+.profile-avatar-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;border:0;border-radius:50%;outline:0;box-shadow:none}
+.profile-avatar-status{z-index:2;right:5px;bottom:7px}
+.profile-hero .profile-avatar-change,.profile-hero .profile-avatar-sticker>small{display:none!important}
+.profile-hero .profile-avatar-sticker{display:none!important}
+@media(max-width:700px){
+ .profile-avatar-wrap{width:112px;height:112px;padding:0;border-radius:50%;overflow:hidden}
+ .profile-avatar.profile-avatar-static{width:112px;height:112px;border-radius:50%;overflow:hidden}
+ .profile-avatar-image{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 42%}
+ .profile-avatar-status{right:1px;bottom:2px}
+}
+@media(max-width:390px){
+ .profile-avatar-wrap,.profile-avatar.profile-avatar-static{width:96px;height:96px}
+}

@@ -135,34 +135,6 @@ export function Detail() {
   );
 }
 
-type AvatarDefinition = readonly [string, string, string];
-
-const AVATARS: readonly AvatarDefinition[] = [
-  ['avatar-01', 'The Robot', 'https://cdn.creativeclaw.co/u/68840ffe/images/20333bce-8fb5-4bd2-b17d-4ffafd870309.png'],
-  ['avatar-02', 'The Curly-Haired Boy', 'https://cdn.creativeclaw.co/u/68840ffe/images/8dae4477-8be3-4783-9634-c080f6cb51d9.png'],
-  ['avatar-03', 'The Alien', 'https://cdn.creativeclaw.co/u/68840ffe/images/86767971-cf2b-43b2-afae-2998eb7a0fbe.png'],
-  ['avatar-04', 'The Bearded Man', 'https://cdn.creativeclaw.co/u/68840ffe/images/1dbcf842-0630-4207-806b-8d0d83308270.png'],
-  ['avatar-05', 'The Dragon', 'https://cdn.creativeclaw.co/u/68840ffe/images/b8ac4d11-6d0d-4bd6-bca3-bfbbe2de9cf6.png'],
-  ['avatar-06', 'The Girl with Glasses', 'https://cdn.creativeclaw.co/u/68840ffe/images/ef8a36e3-913e-4b84-a287-cd28f2330a70.png'],
-  ['avatar-07', 'The Boy with Beanie', 'https://cdn.creativeclaw.co/u/68840ffe/images/29bbb2d3-2c43-4df5-b67a-d08e8ce8f77f.png'],
-  ['avatar-08', 'The Girl with Headphones', 'https://cdn.creativeclaw.co/u/68840ffe/images/88ddb731-b6f8-403d-8e5d-d09b184d4e24.png'],
-  ['avatar-09', 'The Curly-Haired Girl', 'https://cdn.creativeclaw.co/u/68840ffe/images/2460e347-cb86-4c72-acb5-5fa825dafba6.png'],
-  ['avatar-10', 'The Boy with Locs', 'https://cdn.creativeclaw.co/u/68840ffe/images/48cd9509-9a79-4673-9db7-920703e617dd.png'],
-];
-
-function AvatarSprite({ avatar, size }: { avatar: AvatarDefinition; size: 'hero' | 'tile' }) {
-  const [id, name, imageUrl] = avatar;
-  return (
-    <span
-      className={size === 'hero' ? 'avatar-sprite avatar-sprite-hero' : 'avatar-option-art avatar-sprite'}
-      role="img"
-      aria-label={name}
-    >
-      <img src={imageUrl} alt="" draggable={false} loading={size === 'tile' ? 'lazy' : 'eager'} />
-    </span>
-  );
-}
-
 export function Settings() {
   const { profile, reload } = useProfile();
   const [params] = useSearchParams();
@@ -170,11 +142,6 @@ export function Settings() {
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
   const [passwordSaving, setPasswordSaving] = useState(false);
-  const [avatarPickerOpen, setAvatarPickerOpen] = useState(false);
-  const [avatarId, setAvatarId] = useState(() => { try { return localStorage.getItem('fluently-avatar-' + profile.id) || 'avatar-01'; } catch { return 'avatar-01'; } });
-  // Stable IDs preserve existing selections; legacy IDs 11–30 fall back to avatar-01.
-  const avatars = AVATARS;
-  const selectedAvatar = avatars.find(([id]) => id === avatarId) || avatars[0];
 
   const { rows, state } = useConversations();
 
@@ -192,7 +159,6 @@ export function Settings() {
     C1: 'Advanced', C2: 'Proficiency',
   };
   const initials = profile.display_name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? '').join('') || 'F';
-  function chooseAvatar(id: string) { setAvatarId(id); try { localStorage.setItem('fluently-avatar-' + profile.id, id); } catch { /* storage may be unavailable */ } setAvatarPickerOpen(false); }
 
   const achievements = [
     { title: 'First conversation', detail: 'Complete your first speaking session.', earned: rows.length >= 1, icon: '✦' },
@@ -231,9 +197,11 @@ export function Settings() {
     <div className="profile-page">
       <section className="profile-hero">
         <div className="profile-hero-orbit" aria-hidden="true" />
-        <div className="profile-avatar-wrap">
-          <button type="button" className="profile-avatar profile-avatar-sticker" onClick={() => setAvatarPickerOpen(true)} aria-label="Choose profile avatar"><AvatarSprite avatar={selectedAvatar} size="hero" /><small>EDIT</small></button>
-          <span className="profile-avatar-status" title="Your Fluently profile" />
+        <div className="profile-avatar-wrap" aria-label="Profile portrait">
+          <div className="profile-avatar profile-avatar-static">
+            <img className="profile-avatar-image" src="https://cdn.creativeclaw.co/u/68840ffe/images/8dae4477-8be3-4783-9634-c080f6cb51d9.png" alt="Profile portrait" />
+          </div>
+          <span className="profile-avatar-status" aria-hidden="true" />
         </div>
         <div className="profile-identity">
           <span className="profile-level-pill"><span /> {profile.level} · {levelNames[profile.level] || 'English learner'}</span>
@@ -241,7 +209,6 @@ export function Settings() {
           <p>Every conversation brings you closer to fluency.</p>
           <div className="profile-hero-meta"><span>FLUENTLY LEARNER</span><span className="profile-meta-dot" /><span>PERSONAL LEARNING SPACE</span></div>
         </div>
-        <button type="button" className="profile-avatar-change" onClick={() => setAvatarPickerOpen(true)}>✦ Choose avatar</button>
         <div className="profile-hero-action">
           <button className="profile-edit-hero" type="button" onClick={() => { setTab('settings'); setMessage(''); }}>Edit profile <span aria-hidden="true">↗</span></button>
         </div>
@@ -249,8 +216,6 @@ export function Settings() {
         <div className="profile-mountain profile-mountain-front" aria-hidden="true" />
       </section>
 
-
-      {avatarPickerOpen && <div className="avatar-modal-backdrop" role="presentation" onClick={() => setAvatarPickerOpen(false)}><section className="avatar-modal" role="dialog" aria-modal="true" aria-labelledby="avatar-modal-title" onClick={(event) => event.stopPropagation()}><div className="avatar-modal-head"><div><span className="profile-overline">MAKE IT YOURS</span><h2 id="avatar-modal-title">Choose your avatar</h2><p>Pick a little character that represents you.</p></div><button type="button" className="avatar-close" onClick={() => setAvatarPickerOpen(false)} aria-label="Close avatar picker">×</button></div><div className="avatar-grid">{avatars.map((avatar) => { const [id, name] = avatar; return <button type="button" key={id} className={"avatar-option" + (avatarId === id ? " selected" : "")} onClick={() => chooseAvatar(id)} aria-label={"Choose " + name} aria-pressed={avatarId === id}><AvatarSprite avatar={avatar} size="tile" />{avatarId === id && <i>✓</i>}</button>; })}</div><p className="avatar-modal-foot">10 avatars · Your choice is saved on this device.</p></section></div>}
 
       <div className="profile-tabs" role="tablist" aria-label="Profile sections">
         <button type="button" role="tab" aria-selected={tab === 'overview'} className={tab === 'overview' ? 'active' : ''} onClick={() => { setTab('overview'); setMessage(''); }}><span>◫</span> Overview</button>
