@@ -198,7 +198,7 @@ export function Settings() {
       <section className="profile-hero">
         <div className="profile-avatar-wrap" aria-label="Profile portrait">
           <div className="profile-avatar profile-avatar-static">
-            <img className="profile-avatar-image" src="/images/fluently-profile-robot.webp" alt="Fluently robot profile character" />
+            <img className="profile-avatar-image" src="https://cdn.creativeclaw.co/u/68840ffe/images/2241a566-cce5-41f3-b496-86ebb4ba599c.webp" alt="Fluently robot profile character" />
           </div>
           <span className="profile-avatar-status" aria-hidden="true" />
         </div>
