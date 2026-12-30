@@ -6,7 +6,7 @@ export const POST = handle(async (request) => {
  if(!['1','2','3','full'].includes(mode)) throw new ApiError(400,'Choose a valid reading practice mode.');
  await quota(db,'turn',Number(process.env.DAILY_TURNS??40));
  const {data:profile}=await db.from('profiles').select('level').single();
- const level=['A2','B1','B2','C1','C2'].includes(profile?.level)?profile.level:'B1';
+ const level=profile && ['A2','B1','B2','C1','C2'].includes(profile.level)?profile.level:'B1';
  const full=mode==='full'; const nums=full?[1,2,3]:[Number(mode)]; const counts=full?[13,13,14]:[mode==='3'?14:13];
  const system=[
  'You create original reading practice for Fluently. Invent a completely new topic, facts, people and examples every time. Never copy, quote, closely paraphrase or imitate any copyrighted book, article, website or named author. Do not use web excerpts.',
