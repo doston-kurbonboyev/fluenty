@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { supabase, type Conversation } from '../lib/supabase';
 import { week, streak, minutes } from '../lib/stats';
@@ -138,15 +138,15 @@ export function Detail() {
 type AvatarDefinition = readonly [string, number, number, string, string];
 
 function AvatarSprite({ avatar, size }: { avatar: AvatarDefinition; size: 'hero' | 'tile' }) {
-  const [, column, row, name] = avatar;
+  const [id, , , name] = avatar;
+  const fileName = id.replace('-', '_');
   return (
     <span
       className={size === 'hero' ? 'avatar-sprite avatar-sprite-hero' : 'avatar-option-art avatar-sprite'}
-      style={{ '--avatar-col': column, '--avatar-row': row } as CSSProperties}
       role="img"
       aria-label={name}
     >
-      <img src="https://cdn.creativeclaw.co/u/68840ffe/images/60485b56-4a91-4f84-8fb5-3d52ccefa0a7.png" alt="" draggable={false} />
+      <img src={`/avatars/${fileName}.png`} alt="" draggable={false} loading={size === 'tile' ? 'lazy' : 'eager'} />
     </span>
   );
 }
