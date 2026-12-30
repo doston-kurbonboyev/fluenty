@@ -145,13 +145,39 @@ export function Settings() {
   const [avatarPickerOpen, setAvatarPickerOpen] = useState(false);
   const [avatarId, setAvatarId] = useState(() => { try { return localStorage.getItem('fluently-avatar-' + profile.id) || 'avatar-01'; } catch { return 'avatar-01'; } });
   const avatars = [
-    ['avatar-01','🎧','The Listener','mint'],['avatar-02','🧑🏻‍🎓','The Scholar','blue'],['avatar-03','👩🏽‍💻','The Coder','violet'],['avatar-04','🧑🏾‍🚀','The Explorer','sky'],['avatar-05','🦊','The Fox','orange'],['avatar-06','🐉','The Dragon','lime'],
-    ['avatar-07','🦉','The Wise Owl','amber'],['avatar-08','🤖','The Robot','silver'],['avatar-09','🐧','The Penguin','ice'],['avatar-10','🐱','The Cat','rose'],['avatar-11','🐶','The Golden','honey'],['avatar-12','🌵','The Cactus','green'],
-    ['avatar-13','🐨','The Koala','grey'],['avatar-14','🐼','The Panda','mono'],['avatar-15','🦎','The Gecko','teal'],['avatar-16','🧑🏽‍🎤','The Artist','pink'],['avatar-17','👩🏻‍🏫','The Mentor','peach'],['avatar-18','🧑🏼‍🚀','The Astronaut','navy'],
-    ['avatar-19','🧙🏻‍♂️','The Wizard','purple'],['avatar-20','🧚🏽‍♀️','The Dreamer','lavender'],['avatar-21','🦄','The Unicorn','rainbow'],['avatar-22','🐸','The Frog','emerald'],['avatar-23','🐻','The Bear','cocoa'],['avatar-24','🐵','The Monkey','gold'],
-    ['avatar-25','⭐','The Star','sun'],['avatar-26','🌱','The Sprout','leaf'],['avatar-27','👾','The Gamer','neon'],['avatar-28','🦋','The Butterfly','aqua'],['avatar-29','🦁','The Lion','amber'],['avatar-30','🐙','The Octopus','coral'],
+    ['avatar-01','The Listener',0,'mint'],
+    ['avatar-02','The Scholar',1,'blue'],
+    ['avatar-03','The Creator',2,'violet'],
+    ['avatar-04','The Explorer',3,'sky'],
+    ['avatar-05','The Thinker',4,'orange'],
+    ['avatar-06','The Adventurer',5,'lime'],
+    ['avatar-07','The Trailblazer',6,'amber'],
+    ['avatar-08','The Dreamer',7,'silver'],
+    ['avatar-09','The Musician',8,'ice'],
+    ['avatar-10','The Storyteller',9,'rose'],
+    ['avatar-11','The Artist',10,'honey'],
+    ['avatar-12','The Visionary',11,'green'],
+    ['avatar-13','The Gamer',12,'grey'],
+    ['avatar-14','The Reader',13,'mono'],
+    ['avatar-15','The Astronaut',14,'teal'],
+    ['avatar-16','The Fox',15,'pink'],
+    ['avatar-17','The Dragon',16,'peach'],
+    ['avatar-18','The Owl',17,'navy'],
+    ['avatar-19','The Penguin',18,'purple'],
+    ['avatar-20','The Cat',19,'lavender'],
+    ['avatar-21','The Golden',20,'rainbow'],
+    ['avatar-22','The Robot',21,'emerald'],
+    ['avatar-23','The Cactus',22,'cocoa'],
+    ['avatar-24','The Cloud',23,'gold'],
+    ['avatar-25','The Star',24,'sun'],
+    ['avatar-26','The Sprout',25,'leaf'],
+    ['avatar-27','The Alien',26,'neon'],
+    ['avatar-28','The Koala',27,'aqua'],
+    ['avatar-29','The Panda',28,'amber'],
+    ['avatar-30','The Gecko',29,'coral'],
   ] as const;
   const selectedAvatar = avatars.find(([id]) => id === avatarId) || avatars[0];
+  const avatarPosition = (index: number): CSSProperties => ({ backgroundPosition: `${(index % 6) * 20}% ${Math.floor(index / 6) * 25}%` });
 
   const { rows, state } = useConversations();
 
@@ -209,7 +235,7 @@ export function Settings() {
       <section className="profile-hero">
         <div className="profile-hero-orbit" aria-hidden="true" />
         <div className="profile-avatar-wrap">
-          <button type="button" className={"profile-avatar profile-avatar-sticker sticker-" + selectedAvatar[3]} onClick={() => setAvatarPickerOpen(true)} aria-label="Choose profile avatar"><span>{selectedAvatar[1]}</span><small>EDIT</small></button>
+          <button type="button" className={"profile-avatar profile-avatar-sticker sticker-" + selectedAvatar[3]} onClick={() => setAvatarPickerOpen(true)} aria-label="Choose profile avatar"><span className="avatar-sprite avatar-sprite-large" style={avatarPosition(selectedAvatar[2])} aria-hidden="true" /><small>EDIT</small></button>
           <span className="profile-avatar-status" title="Your Fluently profile" />
         </div>
         <div className="profile-identity">
@@ -227,7 +253,7 @@ export function Settings() {
       </section>
 
 
-      {avatarPickerOpen && <div className="avatar-modal-backdrop" role="presentation" onClick={() => setAvatarPickerOpen(false)}><section className="avatar-modal" role="dialog" aria-modal="true" aria-labelledby="avatar-modal-title" onClick={(event) => event.stopPropagation()}><div className="avatar-modal-head"><div><span className="profile-overline">MAKE IT YOURS</span><h2 id="avatar-modal-title">Choose your avatar</h2><p>Pick a little character that represents you.</p></div><button type="button" className="avatar-close" onClick={() => setAvatarPickerOpen(false)} aria-label="Close avatar picker">×</button></div><div className="avatar-grid">{avatars.map(([id, emoji, name, tone]) => <button type="button" key={id} className={"avatar-option sticker-" + tone + (avatarId === id ? " selected" : "")} onClick={() => chooseAvatar(id)} aria-pressed={avatarId === id}><span className="avatar-option-art">{emoji}</span><small>{name}</small>{avatarId === id && <i>✓</i>}</button>)}</div><p className="avatar-modal-foot">30 sticker-style characters · Your choice is saved on this device.</p></section></div>}
+      {avatarPickerOpen && <div className="avatar-modal-backdrop" role="presentation" onClick={() => setAvatarPickerOpen(false)}><section className="avatar-modal" role="dialog" aria-modal="true" aria-labelledby="avatar-modal-title" onClick={(event) => event.stopPropagation()}><div className="avatar-modal-head"><div><span className="profile-overline">MAKE IT YOURS</span><h2 id="avatar-modal-title">Choose your avatar</h2><p>Pick a little character that represents you.</p></div><button type="button" className="avatar-close" onClick={() => setAvatarPickerOpen(false)} aria-label="Close avatar picker">×</button></div><div className="avatar-grid">{avatars.map(([id, name, index, tone]) => <button type="button" key={id} className={"avatar-option sticker-" + tone + (avatarId === id ? " selected" : "")} onClick={() => chooseAvatar(id)} aria-pressed={avatarId === id}><span className="avatar-option-art avatar-sprite" style={avatarPosition(index)} aria-hidden="true" /><small>{name}</small>{avatarId === id && <i>✓</i>}</button>)}</div><p className="avatar-modal-foot">30 original 3D characters · Your avatar is saved to this device.</p></section></div>}
 
       <div className="profile-tabs" role="tablist" aria-label="Profile sections">
         <button type="button" role="tab" aria-selected={tab === 'overview'} className={tab === 'overview' ? 'active' : ''} onClick={() => { setTab('overview'); setMessage(''); }}><span>◫</span> Overview</button>
