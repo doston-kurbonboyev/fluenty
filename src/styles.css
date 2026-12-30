@@ -182,7 +182,7 @@ progress::-moz-progress-bar { background:#0fb981; }
 .profile-heading-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:#eaf9f2;color:#079568;font-size:1.2rem}
 .profile-panel-note{color:var(--muted);font-size:.76rem}
 .profile-activity-main{display:flex;align-items:center;gap:1.6rem;padding:.3rem .1rem .7rem}
-.profile-total-ring{display:grid;place-items:center;flex:none;width:142px;height:142px;border-radius:50%;background:conic-gradient(#0ba878 0 78%,#dcefe9 78% 100%);position:relative}
+.profile-total-ring{display:grid;place-items:center;flex:none;width:142px;height:142px;border-radius:50%;background:conic-gradient(#0ba878 0 100%);position:relative}
 .profile-total-ring:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff}
 .profile-total-ring>div{position:relative;display:grid;justify-items:center;gap:.12rem}
 .profile-total-ring strong{font-size:1.45rem;letter-spacing:-.04em}
