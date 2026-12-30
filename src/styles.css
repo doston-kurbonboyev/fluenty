@@ -634,3 +634,34 @@ progress::-moz-progress-bar { background:#0fb981; }
 @media(max-width:900px){.reading-layout{grid-template-columns:minmax(0,1fr)}.reading-notes{position:relative;top:auto;grid-row:1}.reading-notes textarea{min-height:130px}}
 @media(max-width:620px){.reading-header{align-items:flex-start}.reading-picker-wrap{min-height:0;padding:.65rem;border-radius:20px}.reading-picker{padding:1rem;border-radius:19px}.reading-mode-grid{grid-template-columns:1fr;gap:.55rem}.reading-mode-card{gap:.3rem;padding:.85rem}.reading-mode-card strong{font-size:1rem}.reading-mode-card small{min-height:0}.reading-session-bar{gap:.4rem;padding:.55rem .65rem}.reading-timer{min-width:78px;padding:.3rem .55rem}.reading-timer>strong{font-size:1rem}.reading-session-bar>span{font-size:.66rem}.reading-passage{padding:.85rem;border-radius:15px}.reading-passage-heading h2{font-size:1.2rem}.reading-text{padding:.75rem}.reading-text>p{font-size:.94rem;line-height:1.75}.reading-submit-row{align-items:stretch;flex-direction:column}.reading-submit-row .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.reading-spinner,.reading-mode-card{animation:none!important;transition:none!important}}
+
+
+/* App-wide forest ink + soft mint canvas.
+   Scoped to the main app shell; authentication pages keep their own scene. */
+body:has(.shell) {
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(30, 111, 83, .12), transparent 34rem),
+    radial-gradient(ellipse at 92% 88%, rgba(107, 190, 151, .16), transparent 38rem),
+    linear-gradient(135deg, #e6f4ec 0%, #d8eee3 42%, #f1f8f3 100%);
+  background-attachment: fixed;
+}
+.shell {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(19, 79, 63, .08), transparent 34rem),
+    radial-gradient(ellipse at 95% 100%, rgba(116, 190, 151, .12), transparent 38rem),
+    linear-gradient(135deg, #e7f4ec 0%, #dcefe5 48%, #f3f8f4 100%);
+}
+.shell > aside {
+  background: rgba(244, 251, 246, .82);
+  border-right-color: rgba(31, 91, 69, .12);
+  backdrop-filter: blur(16px);
+}
+.shell > main {
+  background: transparent;
+}
+@media (max-width: 700px) {
+  .shell > aside {
+    background: rgba(244, 251, 246, .94);
+    border-bottom-color: rgba(31, 91, 69, .12);
+  }
+}
