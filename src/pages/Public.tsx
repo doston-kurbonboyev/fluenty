@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Logo } from '../components/Robot';
-import { Mascot } from '../components/Mascot';
+import { Robot } from '../components/Robot';
 
 export function Landing() {
   return (
@@ -13,7 +13,7 @@ export function Landing() {
           <Link className="btn" to="/register">Start speaking</Link>
           <p className="muted">Free to use, with daily limits so everyone gets a turn.</p>
         </div>
-        <Mascot mood="idle" />
+        <div className="landing-mascot" aria-label="Fluently AI companion"><Robot mood="idle" /></div>
       </section>
       <section className="grid three">
         <article className="card"><h3>Talk about anything</h3><p>Football, films, science or your day. The conversation follows you.</p></article>
