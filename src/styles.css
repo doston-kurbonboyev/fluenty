@@ -470,3 +470,31 @@ progress::-moz-progress-bar { background:#0fb981; }
  .profile-avatar-sticker>.avatar-sprite-hero{width:106px;height:106px}
  .profile-identity h1{font-size:1.2rem}
 }
+
+
+/* Final profile/avatar polish: the portrait control itself is circular (not a
+   square button), and the picker has a real dimmed overlay and compact cards. */
+.profile-avatar-wrap{width:168px;height:168px;border-radius:50%;overflow:visible}
+.profile-avatar{width:168px;height:168px;border-radius:50%;overflow:visible;outline:none!important;box-shadow:none!important;background:transparent!important}
+.profile-avatar-sticker{border-radius:50%!important;outline:none!important;box-shadow:none!important}
+.profile-avatar-sticker:focus,.profile-avatar-sticker:focus-visible{outline:none!important;box-shadow:none!important}
+.profile-avatar-sticker>.avatar-sprite-hero{border-radius:0;overflow:visible}
+.avatar-modal-backdrop{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:1rem;background:rgba(8,24,35,.66);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);animation:avatar-fade .18s ease-out}
+.avatar-modal{position:relative;z-index:1}
+.avatar-grid{align-items:stretch}
+.avatar-option{min-height:124px}
+.avatar-option-art.avatar-sprite{border-radius:0}
+@media(max-width:700px){
+ .profile-avatar-wrap,.profile-avatar{width:112px;height:112px;border-radius:50%}
+ .profile-avatar-sticker{border-radius:50%!important}
+ .profile-avatar-sticker>.avatar-sprite-hero{width:116px;height:116px}
+ .avatar-modal-backdrop{padding:.75rem}
+ .avatar-modal{max-height:80dvh}
+ .avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .avatar-option{min-height:116px}
+}
+@media(max-width:390px){
+ .profile-avatar-wrap,.profile-avatar{width:96px;height:96px}
+ .profile-avatar-sticker>.avatar-sprite-hero{width:106px;height:106px}
+ .avatar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
