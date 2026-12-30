@@ -138,43 +138,186 @@ export function Detail() {
 export function Settings() {
   const { profile, reload } = useProfile();
   const [params] = useSearchParams();
+  const [tab, setTab] = useState<'overview' | 'settings' | 'achievements'>(() => params.get('reset') ? 'settings' : 'overview');
   const [message, setMessage] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [passwordSaving, setPasswordSaving] = useState(false);
+  const { rows, state } = useConversations();
+
+  const totalSeconds = rows.reduce((sum, row) => sum + row.speaking_seconds, 0);
+  const activeSessions = rows.filter((row) => row.speaking_seconds > 0);
+  const averageSeconds = activeSessions.length ? totalSeconds / activeSessions.length : 0;
+  const currentStreak = streak(rows);
+  const todaySeconds = week(rows)[6].seconds;
+  const goalSeconds = Math.max(60, profile.daily_goal_minutes * 60);
+  const goalPercent = Math.min(100, Math.round((todaySeconds / goalSeconds) * 100));
+  const weekly = week(rows);
+  const maxWeekly = Math.max(60, ...weekly.map((day) => day.seconds));
+  const levelNames: Record<string, string> = {
+    A2: 'Pre-intermediate', B1: 'Intermediate', B2: 'Upper-intermediate',
+    C1: 'Advanced', C2: 'Proficiency',
+  };
+  const initials = profile.display_name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? '').join('') || 'F';
+
+  const achievements = [
+    { title: 'First conversation', detail: 'Complete your first speaking session.', earned: rows.length >= 1, icon: '✦' },
+    { title: 'One hour speaking', detail: 'Accumulate 60 minutes of speaking time.', earned: totalSeconds >= 3600, icon: '◷' },
+    { title: '10 conversations', detail: 'Finish 10 speaking sessions.', earned: rows.length >= 10, icon: '◎' },
+    { title: 'A full week', detail: 'Build a 7-day speaking streak.', earned: currentStreak >= 7, icon: '✧' },
+  ];
+
   async function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setSaving(true);
+    setMessage('');
     const f = new FormData(e.currentTarget);
     const { error } = await supabase.from('profiles').update({
-      display_name: String(f.get('name')), level: String(f.get('level')),
-      daily_goal_minutes: Number(f.get('goal')), learning_goal: String(f.get('about')),
+      display_name: String(f.get('name')).trim(),
+      level: String(f.get('level')),
+      daily_goal_minutes: Number(f.get('goal')),
+      learning_goal: String(f.get('about')).trim(),
     }).eq('id', profile.id);
     if (!error) await reload();
-    setMessage(error ? 'Could not save. Please try again.' : 'Saved.');
+    setMessage(error ? 'Your changes could not be saved. Please try again.' : 'Profile updated successfully.');
+    setSaving(false);
   }
+
   async function password(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setPasswordSaving(true);
     const form = e.currentTarget;
     const { error } = await supabase.auth.updateUser({ password: String(new FormData(form).get('password')) });
-    setMessage(error ? error.message : 'Password changed.');
+    setMessage(error ? error.message : 'Password changed successfully.');
     if (!error) form.reset();
+    setPasswordSaving(false);
   }
+
   return (
-    <>
-      <h1>Profile</h1>
-      {message && <p role="status">{message}</p>}
-      {params.get('reset') && <p>Choose your new password below.</p>}
-      <form className="card form" onSubmit={save}>
-        <label>Name<input name="name" defaultValue={profile.display_name} maxLength={60} /></label>
-        <label>English level<select name="level" defaultValue={profile.level}>
-          {[['A2', 'Pre-intermediate'], ['B1', 'Intermediate'], ['B2', 'Upper-intermediate'], ['C1', 'Advanced'], ['C2', 'Proficiency']].map(([v, l]) => <option key={v} value={v}>{v}: {l}</option>)}
-        </select></label>
-        <label>Daily goal (minutes of speaking)<input name="goal" type="number" min={1} max={120} required defaultValue={profile.daily_goal_minutes} /></label>
-        <label>Learning goal<textarea name="about" maxLength={300} defaultValue={profile.learning_goal} /></label>
-        <button className="btn">Save</button>
-      </form>
-      <form className="card form" onSubmit={password}>
-        <label>New password<input name="password" type="password" minLength={8} required autoComplete="new-password" /></label>
-        <button className="btn ghost">Change password</button>
-      </form>
-      <button className="link" onClick={() => supabase.auth.signOut()}>Log out</button>
-    </>
+    <div className="profile-page">
+      <section className="profile-hero">
+        <div className="profile-hero-orbit" aria-hidden="true" />
+        <div className="profile-avatar-wrap">
+          <div className="profile-avatar" aria-label={profile.display_name || 'Student'}>{initials}</div>
+          <span className="profile-avatar-status" title="Your Fluently profile" />
+        </div>
+        <div className="profile-identity">
+          <span className="profile-level-pill"><span /> {profile.level} · {levelNames[profile.level] || 'English learner'}</span>
+          <h1>{profile.display_name || 'Your profile'}</h1>
+          <p>Every conversation brings you closer to fluency.</p>
+          <div className="profile-hero-meta"><span>FLUENTLY LEARNER</span><span className="profile-meta-dot" /><span>PERSONAL LEARNING SPACE</span></div>
+        </div>
+        <div className="profile-hero-action">
+          <button className="profile-edit-hero" type="button" onClick={() => { setTab('settings'); setMessage(''); }}>Edit profile <span aria-hidden="true">↗</span></button>
+        </div>
+        <div className="profile-mountain profile-mountain-back" aria-hidden="true" />
+        <div className="profile-mountain profile-mountain-front" aria-hidden="true" />
+      </section>
+
+      <div className="profile-tabs" role="tablist" aria-label="Profile sections">
+        <button type="button" role="tab" aria-selected={tab === 'overview'} className={tab === 'overview' ? 'active' : ''} onClick={() => { setTab('overview'); setMessage(''); }}><span>◫</span> Overview</button>
+        <button type="button" role="tab" aria-selected={tab === 'settings'} className={tab === 'settings' ? 'active' : ''} onClick={() => { setTab('settings'); setMessage(''); }}><span>⚙</span> Settings</button>
+        <button type="button" role="tab" aria-selected={tab === 'achievements'} className={tab === 'achievements' ? 'active' : ''} onClick={() => { setTab('achievements'); setMessage(''); }}><span>✧</span> Achievements</button>
+      </div>
+
+      {message && <p className="profile-status" role="status">{message}</p>}
+
+      {tab === 'overview' && (
+        <div className="profile-content">
+          {state ? <section className="profile-panel profile-loading">{state}</section> : (
+            <>
+              <div className="profile-dashboard-grid">
+                <section className="profile-panel profile-activity">
+                  <div className="profile-panel-heading"><div><span className="profile-heading-icon">⌁</span><h2>Your speaking activity</h2></div><Link to="/progress">Full progress ↗</Link></div>
+                  <div className="profile-activity-main">
+                    <div className="profile-total-ring" style={{ '--ring-progress': totalSeconds > 0 ? '100%' : '0%' } as React.CSSProperties}>
+                      <div><strong>{minutes(totalSeconds)}</strong><span>total speaking</span></div>
+                    </div>
+                    <div className="profile-stat-list">
+                      <div><span>Conversations</span><strong>{rows.length}</strong></div>
+                      <div><span>Average session</span><strong>{minutes(averageSeconds)}</strong></div>
+                      <div><span>Current streak</span><strong>{currentStreak} {currentStreak === 1 ? 'day' : 'days'}</strong></div>
+                    </div>
+                  </div>
+                  <div className="profile-activity-foot"><span>Based on your saved speaking sessions</span><span className="profile-live-dot" /> Live data</div>
+                </section>
+
+                <section className="profile-panel profile-goal-panel">
+                  <div className="profile-panel-heading"><div><span className="profile-heading-icon">◎</span><h2>Daily learning goal</h2></div><button type="button" className="profile-small-edit" onClick={() => setTab('settings')}>Edit goal ↗</button></div>
+                  <p className="profile-goal-title">{profile.daily_goal_minutes} minutes of speaking daily</p>
+                  <div className="profile-goal-progress"><div><span style={{ width: goalPercent + '%' }} /></div><strong>{minutes(todaySeconds)} <small>/ {profile.daily_goal_minutes} min</small></strong></div>
+                  <p className="profile-goal-caption">{goalPercent >= 100 ? 'Daily goal completed. Great work!' : todaySeconds > 0 ? goalPercent + '% completed today. Keep the momentum going.' : 'Your next step starts with one conversation.'}</p>
+                  <Link className="profile-goal-cta" to="/talk">Start a conversation <span>→</span></Link>
+                </section>
+
+                <section className="profile-panel profile-week-panel">
+                  <div className="profile-panel-heading"><div><span className="profile-heading-icon">▥</span><h2>Your week</h2></div><span className="profile-panel-note">Last 7 days</span></div>
+                  <div className="profile-week-chart" aria-label="Speaking time for the last seven days">
+                    {weekly.map((day, index) => (
+                      <div className="profile-week-day" key={day.label + index} title={day.label + ': ' + minutes(day.seconds)}>
+                        <strong>{day.seconds ? minutes(day.seconds) : '—'}</strong>
+                        <div className="profile-week-track"><span style={{ height: Math.max(day.seconds > 0 ? 7 : 3, (day.seconds / maxWeekly) * 100) + '%' }} /></div>
+                        <small>{day.label}</small>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="profile-panel profile-level-panel">
+                  <div className="profile-level-art" aria-hidden="true"><div className="profile-level-star">✦</div><span /><i /></div>
+                  <div className="profile-level-copy"><span className="profile-overline">CURRENT ENGLISH LEVEL</span><strong>{profile.level}</strong><p>{levelNames[profile.level] || 'English learner'}</p><button type="button" onClick={() => setTab('settings')}>Update level ↗</button></div>
+                </section>
+              </div>
+
+              <section className="profile-panel profile-about-panel">
+                <div className="profile-panel-heading"><div><span className="profile-heading-icon">⌂</span><h2>About your learning</h2></div><button type="button" className="profile-small-edit" onClick={() => setTab('settings')}>Edit details ↗</button></div>
+                <div className="profile-about-grid">
+                  <div><span className="profile-about-icon">◷</span><div><small>Daily target</small><strong>{profile.daily_goal_minutes} minutes</strong></div></div>
+                  <div><span className="profile-about-icon">↗</span><div><small>English level</small><strong>{profile.level} · {levelNames[profile.level] || 'Learner'}</strong></div></div>
+                  <div className="profile-about-goal"><span className="profile-about-icon">◎</span><div><small>Learning focus</small><strong>{profile.learning_goal || 'Your learning goal has not been added yet.'}</strong></div></div>
+                </div>
+              </section>
+
+              <section className="profile-panel profile-recent-panel">
+                <div className="profile-panel-heading"><div><span className="profile-heading-icon">◷</span><h2>Recent conversations</h2></div><Link to="/history">View history ↗</Link></div>
+                {rows.length ? <ul className="profile-recent-list">{rows.slice(0, 3).map((row) => <li key={row.id}><span className="profile-recent-mark">◌</span><div><Link to={'/history/' + row.id}>{row.title}</Link><small>{new Date(row.started_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} · {row.level}</small></div><strong>{minutes(row.speaking_seconds)}</strong></li>)}</ul> : <div className="profile-empty"><span>◌</span><p>Your first conversation will appear here.</p><Link to="/talk">Start speaking →</Link></div>}
+              </section>
+            </>
+          )}
+        </div>
+      )}
+
+      {tab === 'settings' && (
+        <div className="profile-settings-layout">
+          <section className="profile-panel profile-settings-intro"><span className="profile-overline">YOUR ACCOUNT</span><h2>Make Fluently yours.</h2><p>Keep your learning details up to date so your practice stays aligned with your goals.</p><div className="profile-settings-level"><span>{profile.level}</span><div><strong>{levelNames[profile.level] || 'English learner'}</strong><small>Your current level</small></div></div></section>
+          <div className="profile-settings-forms">
+            <form className="profile-panel profile-form" onSubmit={save}>
+              <div className="profile-panel-heading"><div><span className="profile-heading-icon">✎</span><h2>Learning profile</h2></div></div>
+              <label>Display name<input name="name" defaultValue={profile.display_name} maxLength={60} required /></label>
+              <label>English level<select name="level" defaultValue={profile.level}>
+                {[['A2', 'Pre-intermediate'], ['B1', 'Intermediate'], ['B2', 'Upper-intermediate'], ['C1', 'Advanced'], ['C2', 'Proficiency']].map(([value, label]) => <option key={value} value={value}>{value}: {label}</option>)}
+              </select></label>
+              <label>Daily speaking goal <span className="profile-input-hint">1–120 minutes</span><input name="goal" type="number" min={1} max={120} required defaultValue={profile.daily_goal_minutes} /></label>
+              <label>Learning goal <span className="profile-input-hint">What would you like to achieve?</span><textarea name="about" maxLength={300} defaultValue={profile.learning_goal} placeholder="For example: Speak more naturally and confidently in professional situations." /></label>
+              <div className="profile-form-footer"><small>Changes are saved to your Fluently account.</small><button className="btn" disabled={saving}>{saving ? 'Saving…' : 'Save changes'}</button></div>
+            </form>
+            <form className="profile-panel profile-form" onSubmit={password}>
+              <div className="profile-panel-heading"><div><span className="profile-heading-icon">⌑</span><h2>Security</h2></div></div>
+              <p className="profile-form-description">Choose a strong password you don't use on other websites.</p>
+              <label>New password<input name="password" type="password" minLength={8} required autoComplete="new-password" placeholder="At least 8 characters" /></label>
+              <div className="profile-form-footer"><small>Your password is managed securely by Supabase.</small><button className="btn profile-secondary-btn" disabled={passwordSaving}>{passwordSaving ? 'Updating…' : 'Change password'}</button></div>
+            </form>
+            <section className="profile-panel profile-signout"><div><strong>Sign out of Fluently</strong><p>You'll need to sign in again to access your learning space.</p></div><button type="button" onClick={() => supabase.auth.signOut()}>Log out</button></section>
+          </div>
+        </div>
+      )}
+
+      {tab === 'achievements' && (
+        <section className="profile-panel profile-achievements">
+          <div className="profile-achievements-heading"><span className="profile-overline">YOUR MILESTONES</span><h2>Progress worth celebrating.</h2><p>Achievements unlock automatically as you practise. No made-up scores — just milestones earned through your sessions.</p></div>
+          <div className="profile-achievement-grid">{achievements.map((achievement) => <article className={'profile-achievement ' + (achievement.earned ? 'earned' : 'locked')} key={achievement.title}><span className="profile-achievement-icon">{achievement.icon}</span><div><strong>{achievement.title}</strong><p>{achievement.detail}</p></div><span className="profile-achievement-state">{achievement.earned ? 'Unlocked' : 'In progress'}</span></article>)}</div>
+          <div className="profile-achievement-summary"><span>{achievements.filter((item) => item.earned).length} / {achievements.length}</span><div><strong>Milestones unlocked</strong><small>Keep practising to unlock the next one.</small></div></div>
+        </section>
+      )}
+    </div>
   );
 }
