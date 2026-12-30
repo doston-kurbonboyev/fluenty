@@ -1,3 +1,4 @@
+import { createCipheriv, createHash, randomBytes } from 'node:crypto';
 import { ApiError, auth, groq, handle, json, quota } from './_lib.js';
 type Mode = '1'|'2'|'3'|'full';
 export const POST = handle(async (request) => {
@@ -22,11 +23,16 @@ export const POST = handle(async (request) => {
  let result:any; try{result=JSON.parse(raw);}catch{throw new ApiError(502,'The generated reading practice was incomplete. Try again.');}
  if(!Array.isArray(result.passages)||result.passages.length!==nums.length) throw new ApiError(502,'The reading set was incomplete. Generate it again.');
  const allowed=new Set(['true_false_not_given','yes_no_not_given','multiple_choice','matching_headings','matching_information','sentence_completion','summary_completion','short_answer']);
+ const answerKey:any[]=[];
  const passages=result.passages.map((p:any,i:number)=>{
   const qs=Array.isArray(p.questions)?p.questions:[];
   if(Number(p.number)!==nums[i]||qs.length!==counts[i]||typeof p.text!=='string'||p.text.length<1200) throw new ApiError(502,'The generated passage did not meet the practice requirements. Try again.');
-  const questions=qs.map((q:any,j:number)=>{if(!allowed.has(q.type)||!String(q.prompt??'').trim()||!String(q.answer??'').trim()) throw new ApiError(502,'Some generated questions were incomplete. Try again.');return{number:j+1,type:q.type,prompt:String(q.prompt).slice(0,600),options:Array.isArray(q.options)?q.options.slice(0,12).map((v:unknown)=>String(v).slice(0,180)):[],answer:String(q.answer).slice(0,180),explanation:String(q.explanation??'').slice(0,700),evidence:String(q.evidence??'').slice(0,120)};});
+  const questions=qs.map((q:any,j:number)=>{if(!allowed.has(q.type)||!String(q.prompt??'').trim()||!String(q.answer??'').trim()) throw new ApiError(502,'Some generated questions were incomplete. Try again.');answerKey.push({passage:nums[i],number:j+1,answer:String(q.answer).slice(0,180),explanation:String(q.explanation??'').slice(0,700),evidence:String(q.evidence??'').slice(0,120)});return{number:j+1,type:q.type,prompt:String(q.prompt).slice(0,600),options:Array.isArray(q.options)?q.options.slice(0,12).map((v:unknown)=>String(v).slice(0,180)):[]};});
   return{number:nums[i],title:String(p.title??('Passage '+nums[i])).slice(0,160),topic:String(p.topic??'Original reading').slice(0,120),text:String(p.text).slice(0,9000),paragraphs:Array.isArray(p.paragraphs)?p.paragraphs.slice(0,8).map((x:any)=>({label:String(x.label??'').slice(0,3),text:String(x.text??'').slice(0,1800)})):[],questions};
  });
- return json({mode,passages,durationSeconds:full?3600:1200,generatedAt:new Date().toISOString()});
+ const key=createHash('sha256').update(process.env.GROQ_API_KEY??'').digest();
+ const iv=randomBytes(12); const cipher=createCipheriv('aes-256-gcm',key,iv);
+ const encrypted=Buffer.concat([cipher.update(JSON.stringify(answerKey),'utf8'),cipher.final()]);
+ const answerToken=iv.toString('base64url')+'.'+cipher.getAuthTag().toString('base64url')+'.'+encrypted.toString('base64url');
+ return json({mode,passages,durationSeconds:full?3600:1200,generatedAt:new Date().toISOString(),answerToken});
 });
