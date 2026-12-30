@@ -314,7 +314,7 @@ progress::-moz-progress-bar { background:#0fb981; }
 .nav-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;background:#f0f5f6;color:#748699;font-size:1.1rem;transition:background .2s,color .2s,transform .2s}
 .shell nav a.active .nav-icon{background:linear-gradient(145deg,#bdf4d9,#dff9ed);color:#07865f;box-shadow:inset 0 1px 1px rgba(255,255,255,.8)}
 .shell nav a:hover .nav-icon{transform:scale(1.06)}
-/* Avatar sticker picker */
+/* Avatar sticker picker — scoped to the profile avatar UI */
 .profile-avatar-sticker{position:relative;display:grid;place-items:center;padding:0;border:0;cursor:pointer;overflow:visible}
 .profile-avatar-sticker>.avatar-sprite-hero{display:block;position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 5px rgba(13,42,55,.2));transform:translateY(-3px) scale(1.06);transition:transform .2s}
 .profile-avatar-sticker:hover>.avatar-sprite-hero{transform:translateY(-6px) scale(1.1) rotate(-3deg)}
@@ -326,50 +326,6 @@ progress::-moz-progress-bar { background:#0fb981; }
 .profile-avatar-sticker>small{position:absolute;bottom:-8px;padding:.18rem .48rem;border:2px solid #164e56;border-radius:999px;background:#e5fff3;color:#087a59;font-size:.48rem;font-weight:900;letter-spacing:.08em}
 .profile-avatar-change{position:absolute;z-index:3;left:2.3rem;bottom:1.45rem;padding:.55rem .8rem;border:1px solid rgba(174,255,225,.42);border-radius:999px;background:rgba(7,49,57,.32);color:#e8fff5;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,transform .2s}
 .profile-avatar-change:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
-.sticker-mint{background:radial-gradient(circle at 30% 20%,#d6fff0,#55cfa7 65%,#148d6a)!important}
-.sticker-blue{background:radial-gradient(circle at 30% 20%,#d7edff,#6fb6e9 65%,#3879b4)!important}
-.sticker-violet{background:radial-gradient(circle at 30% 20%,#f1ddff,#b18ce9 65%,#7550b3)!important}
-.sticker-sky{background:radial-gradient(circle at 30% 20%,#e0faff,#74cfe4 65%,#398aa5)!important}
-.sticker-orange{background:radial-gradient(circle at 30% 20%,#fff0d9,#f4a15c 65%,#b85b2d)!important}
-.sticker-lime{background:radial-gradient(circle at 30% 20%,#eaffd7,#9ad66e 65%,#4e9747)!important}
-.sticker-amber{background:radial-gradient(circle at 30% 20%,#fff4cb,#e8bb54 65%,#aa7627)!important}
-.sticker-silver{background:radial-gradient(circle at 30% 20%,#fff,#aebfc9 65%,#667d8d)!important}
-.sticker-ice{background:radial-gradient(circle at 30% 20%,#fff,#bdeaf5 65%,#6eabbc)!important}
-.sticker-rose{background:radial-gradient(circle at 30% 20%,#ffe6ef,#f2a7bd 65%,#b96785)!important}
-.sticker-honey{background:radial-gradient(circle at 30% 20%,#fff2d9,#eab46b 65%,#a96c35)!important}
-.sticker-green{background:radial-gradient(circle at 30% 20%,#e7ffe5,#83d18d 65%,#3c8a58)!important}
-.sticker-grey{background:radial-gradient(circle at 30% 20%,#f8f8f8,#b8c2c4 65%,#6f8184)!important}
-.sticker-mono{background:radial-gradient(circle at 30% 20%,#fff,#d7e0e3 65%,#87979d)!important}
-.sticker-teal{background:radial-gradient(circle at 30% 20%,#d6fff7,#65c8b7 65%,#267f79)!important}
-.sticker-pink{background:radial-gradient(circle at 30% 20%,#ffe5f5,#e89acb 65%,#a75c9c)!important}
-.sticker-peach{background:radial-gradient(circle at 30% 20%,#fff0e6,#eeb59c 65%,#b8735e)!important}
-.sticker-navy{background:radial-gradient(circle at 30% 20%,#d9ecff,#7195bb 65%,#344f79)!important}
-.sticker-purple{background:radial-gradient(circle at 30% 20%,#f1e4ff,#aa83d8 65%,#674a9c)!important}
-.sticker-lavender{background:radial-gradient(circle at 30% 20%,#fff0ff,#c3a5e8 65%,#8266ae)!important}
-.sticker-rainbow{background:conic-gradient(from 40deg,#f8c2d8,#f6d69b,#b5e9c8,#9ed9f1,#c9b7f4,#f8c2d8)!important}
-.sticker-emerald{background:radial-gradient(circle at 30% 20%,#d7ffe9,#69c99b 65%,#25845d)!important}
-.sticker-cocoa{background:radial-gradient(circle at 30% 20%,#f5e0ca,#b68b6e 65%,#704d3e)!important}
-.sticker-gold{background:radial-gradient(circle at 30% 20%,#fff0b9,#e5b84e 65%,#a97925)!important}
-.sticker-sun{background:radial-gradient(circle at 30% 20%,#fff8c9,#f7cf55 65%,#c18a22)!important}
-.sticker-leaf{background:radial-gradient(circle at 30% 20%,#e9ffdb,#9ad77b 65%,#4c9a57)!important}
-.sticker-neon{background:radial-gradient(circle at 30% 20%,#d9fff6,#63e0c3 65%,#267c8d)!important}
-.sticker-aqua{background:radial-gradient(circle at 30% 20%,#e0ffff,#7bd9d1 65%,#398f9c)!important}
-.sticker-coral{background:radial-gradient(circle at 30% 20%,#ffe5df,#f19a87 65%,#b85f59)!important}
-.avatar-modal-backdrop{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:1rem;background:rgba(12,27,42,.58);backdrop-filter:blur(8px);animation:avatar-fade .18s ease-out}
-.avatar-modal{width:min(720px,100%);max-height:min(88vh,850px);overflow:auto;padding:1.4rem;border:1px solid rgba(255,255,255,.7);border-radius:25px;background:#f9fcfb;box-shadow:0 30px 90px rgba(5,25,34,.3);animation:avatar-rise .22s cubic-bezier(.2,.8,.2,1)}
-.avatar-modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.1rem}
-.avatar-modal-head h2{margin:.35rem 0 .2rem;font-size:1.55rem;letter-spacing:-.04em}
-.avatar-modal-head p{margin:0;color:var(--muted);font-size:.84rem}
-.avatar-close{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid #e0e8eb;border-radius:12px;background:#fff;color:#43536a;font-size:1.45rem;cursor:pointer}
-.avatar-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.7rem}
-.avatar-option{position:relative;display:flex;flex-direction:column;align-items:center;gap:.45rem;min-width:0;padding:.55rem .25rem .65rem;border:1px solid rgba(214,226,229,.9);border-radius:16px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
-.avatar-option:hover{transform:translateY(-3px);border-color:#8bd9b8;box-shadow:0 9px 22px rgba(21,111,79,.12)}
-.avatar-option.selected{border:2px solid #0ba878;padding:calc(.55rem - 1px) calc(.25rem - 1px) calc(.65rem - 1px);background:#f2fff8;box-shadow:0 0 0 3px rgba(11,168,120,.1)}
-.avatar-option-art:not(.avatar-sprite){display:grid;place-items:center;width:74px;height:74px;border:1px solid rgba(255,255,255,.65);border-radius:24px;box-shadow:inset 0 2px 5px rgba(255,255,255,.8),inset 0 -5px 10px rgba(20,50,65,.08),0 7px 12px rgba(28,67,76,.12);font-size:2.65rem;line-height:1;filter:saturate(1.08)}
-.avatar-option>small{overflow:hidden;width:100%;color:#536378;font-size:.68rem;font-weight:700;text-overflow:ellipsis;white-space:nowrap;text-align:center}
-.avatar-option.selected>small{color:#067b57}
-.avatar-option>i{position:absolute;top:.35rem;right:.35rem;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#0ba878;color:white;font-size:.7rem;font-style:normal;font-weight:900}
-.avatar-modal-foot{margin:.95rem 0 0;padding-top:.8rem;border-top:1px solid #e7edef;color:#7c8999;font-size:.7rem;text-align:center}
 @keyframes avatar-fade{from{opacity:0}to{opacity:1}}
 @keyframes avatar-rise{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:700px){
@@ -464,4 +420,163 @@ progress::-moz-progress-bar { background:#0fb981; }
 }
 @media(prefers-reduced-motion:reduce){
   .profile-avatar-sticker>.avatar-sprite-hero{transition:none}
+}
+
+
+/* Avatar picker repair — restore the complete grid/card layout removed during
+   the image-source swap. Keep these rules local to the profile picker. */
+.avatar-modal{width:min(720px,100%);max-height:min(84dvh,760px);overflow:auto;padding:1.35rem;border:1px solid rgba(255,255,255,.78);border-radius:24px;background:#f9fcfb;box-shadow:0 28px 80px rgba(5,25,34,.3)}
+.avatar-modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+.avatar-modal-head h2{margin:.35rem 0 .2rem;font-size:1.5rem;letter-spacing:-.04em}
+.avatar-modal-head p{margin:0;color:var(--muted);font-size:.84rem}
+.avatar-close{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid #e0e8eb;border-radius:12px;background:#fff;color:#43536a;font-size:1.45rem;cursor:pointer}
+.avatar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+.avatar-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;min-width:0;min-height:132px;padding:.55rem .35rem .65rem;border:1px solid #dce7e8;border-radius:16px;background:linear-gradient(180deg,#fff,#f7fbfa);color:var(--ink);font:inherit;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.avatar-option:hover{transform:translateY(-2px);border-color:#8bd9b8;box-shadow:0 8px 20px rgba(21,111,79,.1)}
+.avatar-option.selected{border:2px solid #0ba878;padding:calc(.55rem - 1px) calc(.35rem - 1px) calc(.65rem - 1px);background:#f0fff7;box-shadow:0 0 0 3px rgba(11,168,120,.1)}
+.avatar-option-art.avatar-sprite{display:block;width:88px;height:88px;flex:none;overflow:hidden;border:0;border-radius:12px;box-shadow:none;background:transparent;filter:none}
+.avatar-option-art.avatar-sprite img{width:100%;height:100%;object-fit:contain}
+.avatar-option>small{display:block;overflow:hidden;width:100%;color:#536378;font-size:.7rem;font-weight:700;line-height:1.25;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.avatar-option.selected>small{color:#067b57}
+.avatar-option>i{position:absolute;top:.4rem;right:.4rem;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#0ba878;color:white;font-size:.72rem;font-style:normal;font-weight:900}
+.avatar-modal-foot{margin:.95rem 0 0;padding-top:.8rem;border-top:1px solid #e7edef;color:#7c8999;font-size:.72rem;text-align:center}
+.profile-avatar-sticker{appearance:none;-webkit-appearance:none;outline:none}
+.profile-avatar-sticker:focus-visible{outline:3px solid #5ce5bd;outline-offset:5px;border-radius:50%}
+.profile-avatar-wrap::before{border-radius:50%}
+@media(max-width:700px){
+ .avatar-modal{width:min(560px,100%);max-height:82dvh;padding:1rem;border-radius:20px}
+ .avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+ .avatar-option{min-height:116px;padding:.45rem .25rem .55rem;border-radius:14px}
+ .avatar-option-art.avatar-sprite{width:76px;height:76px}
+ .avatar-option>small{font-size:.65rem}
+ .profile-hero{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;column-gap:1rem;row-gap:.8rem;min-height:0;padding:1.25rem 1rem 4.25rem}
+ .profile-avatar-wrap{width:112px;height:112px;padding:0}
+ .profile-avatar{width:112px;height:112px}
+ .profile-avatar-sticker>.avatar-sprite-hero{left:50%;bottom:-2px;width:116px;height:116px;overflow:visible;transform:translateX(-50%)}
+ .profile-avatar-sticker:hover>.avatar-sprite-hero{transform:translateX(-50%) translateY(-3px)}
+ .profile-avatar-status{right:1px;bottom:2px}
+ .profile-identity{padding:0;max-width:none}
+ .profile-identity h1{font-size:clamp(1.25rem,5vw,1.7rem);letter-spacing:-.035em}
+ .profile-identity>p{font-size:.78rem;line-height:1.45}
+ .profile-hero-meta{gap:.35rem;margin-top:.65rem;font-size:.48rem;letter-spacing:.07em}
+ .profile-avatar-change{left:1rem;bottom:1rem}
+ .profile-hero-action{display:none}
+}
+@media(max-width:390px){
+ .avatar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .avatar-option{min-height:110px}
+ .profile-hero{grid-template-columns:96px minmax(0,1fr);column-gap:.75rem;padding:1rem .8rem 4.1rem}
+ .profile-avatar-wrap,.profile-avatar{width:96px;height:96px}
+ .profile-avatar-sticker>.avatar-sprite-hero{width:106px;height:106px}
+ .profile-identity h1{font-size:1.2rem}
+}
+
+
+/* Final profile/avatar polish: the portrait control itself is circular (not a
+   square button), and the picker has a real dimmed overlay and compact cards. */
+.profile-avatar-wrap{width:168px;height:168px;border-radius:50%;overflow:visible}
+.profile-avatar{width:168px;height:168px;border-radius:50%;overflow:visible;outline:none!important;box-shadow:none!important;background:transparent!important}
+.profile-avatar-sticker{border-radius:50%!important;outline:none!important;box-shadow:none!important}
+.profile-avatar-sticker:focus,.profile-avatar-sticker:focus-visible{outline:none!important;box-shadow:none!important}
+.profile-avatar-sticker>.avatar-sprite-hero{border-radius:0;overflow:visible}
+.avatar-modal-backdrop{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:1rem;background:rgba(8,24,35,.66);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);animation:avatar-fade .18s ease-out}
+.avatar-modal{position:relative;z-index:1}
+.avatar-grid{align-items:stretch}
+.avatar-option{min-height:124px}
+.avatar-option-art.avatar-sprite{border-radius:0}
+@media(max-width:700px){
+ .profile-avatar-wrap,.profile-avatar{width:112px;height:112px;border-radius:50%}
+ .profile-avatar-sticker{border-radius:50%!important}
+ .profile-avatar-sticker>.avatar-sprite-hero{width:116px;height:116px}
+ .avatar-modal-backdrop{padding:.75rem}
+ .avatar-modal{max-height:80dvh}
+ .avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .avatar-option{min-height:116px}
+}
+@media(max-width:390px){
+ .profile-avatar-wrap,.profile-avatar{width:96px;height:96px}
+ .profile-avatar-sticker>.avatar-sprite-hero{width:106px;height:106px}
+ .avatar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+/* Final static profile portrait: one selected gallery image, clipped to a
+   true circle. No picker, edit badge, animation, or decorative emoji. */
+.profile-avatar-wrap{width:168px;height:168px;flex:none;border-radius:50%;overflow:hidden;isolation:isolate}
+.profile-avatar-wrap::before{inset:0;border-radius:50%;z-index:0}
+.profile-avatar.profile-avatar-static{position:relative;z-index:1;display:block;width:100%;height:100%;padding:0;border:0;border-radius:50%;overflow:hidden;background:transparent;box-shadow:none;text-shadow:none}
+.profile-avatar-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;border:0;border-radius:50%;outline:0;box-shadow:none}
+.profile-avatar-status{z-index:2;right:5px;bottom:7px}
+.profile-hero .profile-avatar-change,.profile-hero .profile-avatar-sticker>small{display:none!important}
+.profile-hero .profile-avatar-sticker{display:none!important}
+@media(max-width:700px){
+ .profile-avatar-wrap{width:112px;height:112px;padding:0;border-radius:50%;overflow:hidden}
+ .profile-avatar.profile-avatar-static{width:112px;height:112px;border-radius:50%;overflow:hidden}
+ .profile-avatar-image{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 42%}
+ .profile-avatar-status{right:1px;bottom:2px}
+}
+@media(max-width:390px){
+ .profile-avatar-wrap,.profile-avatar.profile-avatar-static{width:96px;height:96px}
+}
+
+/* Universal profile hero portrait: the same robot asset for every student. */
+.profile-avatar-wrap{
+  position:relative;z-index:2;flex:none;width:168px;height:168px;
+  padding:5px;border:3px solid #4be2c4;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 50% 40%,rgba(46,201,177,.24),rgba(4,53,66,.7) 72%);
+  box-shadow:0 0 0 7px rgba(58,224,196,.1),0 0 28px rgba(49,230,202,.22);
+}
+.profile-avatar.profile-avatar-static{
+  display:grid;place-items:center;width:100%;height:100%;padding:0;
+  border:0;border-radius:50%;overflow:hidden;background:transparent;
+}
+.profile-avatar-image{
+  display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+  border:0;border-radius:50%;outline:0;box-shadow:none;
+}
+.profile-avatar-status{
+  position:absolute;z-index:3;right:4px;bottom:9px;width:18px;height:18px;
+  border:3px solid #124c55;border-radius:50%;background:#4de0a5;
+}
+.profile-track-pills{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+.profile-track-pill{
+  display:inline-flex;align-items:center;min-height:34px;padding:.38rem .85rem;
+  border:1px solid rgba(115,255,205,.38);border-radius:999px;
+  background:rgba(11,167,117,.28);color:#e1fff3;font-size:.82rem;font-weight:750;
+  letter-spacing:.01em;
+}
+@media(max-width:700px){
+ .profile-hero{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;column-gap:1rem;row-gap:.8rem;min-height:0;padding:1.25rem 1rem}
+ .profile-avatar-wrap{width:112px;height:112px;padding:3px;border-width:2px}
+ .profile-avatar.profile-avatar-static{width:100%;height:100%}
+ .profile-avatar-image{width:100%;height:100%;object-fit:contain}
+ .profile-avatar-status{right:1px;bottom:2px;width:15px;height:15px}
+ .profile-identity{padding:0;max-width:none}
+ .profile-identity h1{font-size:clamp(1.25rem,5vw,1.7rem);letter-spacing:-.035em;overflow-wrap:anywhere}
+ .profile-identity>p{font-size:.78rem;line-height:1.45}
+ .profile-track-pills{gap:.35rem}
+ .profile-track-pill{min-height:29px;padding:.28rem .58rem;font-size:.68rem}
+ .profile-hero-meta{gap:.35rem;margin-top:.65rem;font-size:.48rem;letter-spacing:.07em;flex-wrap:wrap}
+ .profile-hero-action{display:none}
+}
+@media(max-width:390px){
+ .profile-hero{grid-template-columns:96px minmax(0,1fr);column-gap:.75rem;padding:1rem .8rem}
+ .profile-avatar-wrap{width:96px;height:96px}
+ .profile-identity h1{font-size:1.2rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .profile-avatar-wrap,.profile-avatar-image{transition:none!important;animation:none!important}
+}
+
+/* Soft teal edge glow on the profile banner, without changing its geometry. */
+.profile-hero{
+  border:1px solid rgba(74,232,204,.34);
+  box-shadow:
+    0 0 0 1px rgba(70,226,200,.12),
+    0 14px 42px rgba(8,95,102,.18),
+    0 0 26px rgba(48,222,194,.17),
+    inset 0 1px 0 rgba(190,255,239,.1);
+}
+@media(prefers-reduced-motion:reduce){
+  .profile-hero{transition:none!important;animation:none!important}
 }
