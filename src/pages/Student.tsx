@@ -146,7 +146,7 @@ function AvatarSprite({ avatar, size }: { avatar: AvatarDefinition; size: 'hero'
       role="img"
       aria-label={name}
     >
-      <img src="https://cdn.creativeclaw.co/u/68840ffe/images/85057201-ed54-428e-bd87-248b1de18025.webp" alt="" draggable={false} />
+      <img src="https://cdn.creativeclaw.co/u/68840ffe/images/e424dd0f-aee5-4fa2-a83c-7f6db276ed9f.png" alt="" draggable={false} />
     </span>
   );
 }
