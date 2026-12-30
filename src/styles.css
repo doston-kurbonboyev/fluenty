@@ -436,3 +436,36 @@ progress::-moz-progress-bar { background:#0fb981; }
  .profile-form-footer>small{max-width:none}
  .profile-form-footer .btn{width:100%}
 }
+
+
+/* Original 3D avatar atlas sprites */
+.avatar-sprite{
+  display:block;
+  flex:none;
+  background-image:url("AVATAR_ATLAS_URL_PENDING");
+  background-repeat:no-repeat;
+  background-size:600% 500%;
+  background-color:transparent;
+}
+.avatar-option-art.avatar-sprite{
+  width:74px;
+  height:74px;
+  border:0;
+  border-radius:13px;
+  box-shadow:none;
+  filter:drop-shadow(0 5px 5px rgba(24,48,58,.16));
+}
+.profile-avatar-sticker>span.avatar-sprite-large{
+  width:86px;
+  height:86px;
+  font-size:0;
+  transform:translateY(-2px);
+  filter:drop-shadow(0 8px 6px rgba(13,42,55,.2));
+}
+.profile-avatar-sticker:hover>span.avatar-sprite-large{transform:translateY(-5px) scale(1.035)}
+.avatar-option.selected .avatar-option-art.avatar-sprite{filter:drop-shadow(0 5px 6px rgba(8,116,80,.2))}
+@media(max-width:700px){
+  .avatar-option-art.avatar-sprite{width:58px;height:58px}
+  .profile-avatar-sticker>span.avatar-sprite-large{width:72px;height:72px}
+}
+@media(max-width:390px){.avatar-option-art.avatar-sprite{width:52px;height:52px}}
