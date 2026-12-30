@@ -169,6 +169,7 @@ export function Settings() {
     C1: 'Advanced', C2: 'Proficiency',
   };
   const initials = profile.display_name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? '').join('') || 'F';
+  function chooseAvatar(id: string) { setAvatarId(id); try { localStorage.setItem('fluently-avatar-' + profile.id, id); } catch { /* storage may be unavailable */ } setAvatarPickerOpen(false); }
 
   const achievements = [
     { title: 'First conversation', detail: 'Complete your first speaking session.', earned: rows.length >= 1, icon: '✦' },
